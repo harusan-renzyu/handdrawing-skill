@@ -6,8 +6,6 @@ A **Claude Code skill** that generates hand-drawn style SVG doodles programmatic
 
 ## Boil animation — hover and the ink comes alive
 
-https://github.com/harusan-renzyu/handdrawing-skill/assets/demo-video
-
 **[▶ Watch the boil demo video](screenshots/boil-demo.mp4)** — lines re-render with shifting seeds while hovered, the classic hand-drawn "boil" effect. Also try it live in `demo.html`.
 
 ## Install (Claude Code)
