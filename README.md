@@ -28,9 +28,19 @@ Open <a href="skills/handdrawing-skill/demo.html">demo.html</a> locally to feel 
 The strongest usage pattern: **strict Swiss grid underneath, sparse hand-drawn annotation layer on top.**
 Five ready-made posters ship in <a href="skills/handdrawing-skill/catalog/">catalog/</a> — open them in a browser and hover the annotations.
 
-<p align="center">
-  <img src="media/swiss-series.png" alt="Swiss design samples — five posters" width="100%">
-</p>
+<table>
+  <tr>
+    <td><img src="media/poster-swiss1.png" alt="Service poster — Hand-Drawn SVG."></td>
+    <td><img src="media/poster-swiss2.png" alt="Typographic event poster — 26.03"></td>
+    <td><img src="media/poster-swiss3.png" alt="Editorial spec sheet — Nº 002"></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><img src="media/poster-swiss5.png" alt="Specimen sheet — vertical title + asset grid"></td>
+    <td><img src="media/poster-swiss7.png" alt="Renaissance geometry plate — hanging icosahedron"></td>
+  </tr>
+</table>
 
 | file | piece |
 |---|---|
