@@ -1,13 +1,13 @@
 /* ============================================================
- * handdrawn.js — 手書き風SVGジェネレーティブエンジン
- * handdrawing-skill 付属。オフライン・依存ゼロ。
- * 使い方:
- *   1. <script src="handdrawn.js"> を読み込む
- *   2. HanddrawnSVG.svg('check') でSVG文字列を取得、または
- *      <div data-doodle="check"></div> に自動挿入(HanddrawnSVG.hydrate())
- *   3. HanddrawnSVG.enableBoil() でホバー沸騰を有効化
+ * handdrawn.js — hand-drawn style generative SVG engine
+ * Part of handdrawing-skill. Offline, zero dependencies.
+ * Usage:
+ *   1. Load <script src="handdrawn.js">
+ *   2. Get an SVG string via HanddrawnSVG.svg('check'), or auto-fill
+ *      <div data-doodle="check"></div> via HanddrawnSVG.hydrate()
+ *   3. Enable hover boil (line-wobble) with HanddrawnSVG.enableBoil()
  * ============================================================ */
-/* ================= ジオメトリ・乱数 ================= */
+/* ================= Geometry & randomness ================= */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const V=(x,y)=>({x,y});
 function pts_line(x1,y1,x2,y2,n=10){const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push({x:x1+(x2-x1)*t,y:y1+(y2-y1)*t})}return p}
@@ -23,66 +23,66 @@ function pts_heart(cx,cy,s,n=44){const p=[];for(let i=0;i<=n;i++){const t=i/n*Ma
 function pts_spiral(cx,cy,r0,r1,turns,n=64){const p=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI*2*turns;const r=r0+(r1-r0)*(t/(Math.PI*2*turns));p.push({x:cx+r*Math.cos(t+0.7),y:cy+r*Math.sin(t+0.7)})}return p}
 function pts_cloud(cx,cy,s,n=44){const p=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;const bump=1+0.14*Math.sin(a*7+1.2)+0.09*Math.sin(a*3+0.5);p.push({x:cx+s*1.55*bump*Math.cos(a)*1.12,y:cy+s*bump*Math.sin(a)*0.78-(a>Math.PI&&a<Math.PI*2?4:0)})}return p}
 
-/* ================= 素材データ ================= */
+/* ================= Doodle metadata ================= */
 const DOODLES = [
-/* ===== 注釈・マーク ===== */
-{id:'arrow-r',cat:'mark',n:'右カーブ矢印',e:'Curved Arrow →',use:'<b>流れ・方向・次への誘導</b>を手書きで示す。資料の「こっち!」に。'},
-{id:'arrow-bent',cat:'mark',n:'曲がり矢印',e:'Bent Arrow ↩',use:'<b>戻る・やり直し・別方向への誘導</b>。直線矢印より柔らかい印象。'},
-{id:'arrow-dbl',cat:'mark',n:'双方向矢印',e:'Double Arrow ⇄',use:'<b>行き来・比較・入れ替え</b>の関係を示す。シナリオA⇄Bに。'},
-{id:'uline-wave',cat:'mark',n:'波線下線',e:'Wavy Underline',use:'<b>強調・見出しの下線</b>。直線より手書き感が出る。'},
-{id:'uline-dbl',cat:'mark',n:'二重下線',e:'Double Underline',use:'<b>重要箇所の二重強調</b>。波線よりフォーマル。'},
-{id:'circle-loop',cat:'mark',n:'丸囲み',e:'Circle Mark ○',use:'<b>注目・ここ!の囲み</b>。テキストや図をぐるりと囲む定番。'},
-{id:'box-loop',cat:'mark',n:'四角囲み',e:'Box Mark ▭',use:'<b>範囲・ブロックの囲み</b>。丸より矩形的な対象に。'},
-{id:'check',cat:'mark',n:'チェック',e:'Check ✓',use:'<b>完了・OK・選択済み</b>の手書きチェック。'},
-{id:'cross',cat:'mark',n:'バツ',e:'Cross ✗',use:'<b>否定・エラー・除外</b>の手書きバツ。'},
-{id:'star',cat:'mark',n:'星印',e:'Star ★',use:'<b>お気に入り・重要・新着</b>の手書き星。'},
-{id:'highlight',cat:'mark',n:'マーカー帯',e:'Highlight Bar',use:'<b>蛍光ペン風の強調帯</b>。テキストの下に敷く。'},
-{id:'sticky',cat:'mark',n:'付箋',e:'Sticky Note',use:'<b>メモ・補足の貼り付け</b>。ちょっとした注記に。'},
-{id:'double-circle',cat:'mark',n:'二重丸囲み',e:'Double Circle ◎',use:'<b>最重要・ここだけは見て</b>の強調。二重丸は和製資料の定番。'},
-{id:'divider',cat:'mark',n:'波区切り',e:'Wavy Divider',use:'<b>セクションの区切り・飾り罫</b>。スライドの境目に。'},
-{id:'elbow',cat:'mark',n:'L字矢印',e:'Elbow Arrow ⤷',use:'<b>図中の参照・別ブロックへの誘導</b>。曲線矢印より図っぽい。'},
-{id:'arrow-straight',cat:'mark',n:'直線矢印',e:'Arrow →',use:'<b>まっすぐな流れ・遷移・順序</b>。カーブ矢印より図的で硬い。'},
-{id:'checkbox',cat:'mark',n:'チェックボックス',e:'Checkbox ☑',use:'<b>選択肢・タスクリスト・ON/OFFの記号</b>。UIっぽい印に。'},
-{id:'strike',cat:'mark',n:'打ち消し線',e:'Strikethrough',use:'<b>削除・訂正・没案</b>を示す斜め線。テキストの上に重ねる。'},
-{id:'dots',cat:'mark',n:'三点リーダ',e:'Ellipsis …',use:'<b>省略・続く・迷い</b>の点々。書きかけの雰囲気に。'},
-{id:'arrow-up',cat:'mark',n:'上矢印',e:'Arrow ↑',use:'<b>上昇・成長・上への誘導</b>。グラフの伸びや順位UPに。'},
-{id:'uline-straight',cat:'mark',n:'直線下線',e:'Straight Underline',use:'<b>きっちりした強調の下線</b>。波線よりフォーマルな手書き。'},
-/* ===== イラスト・落書き ===== */
-{id:'bubble',cat:'illust',n:'吹き出し',e:'Speech Bubble',use:'<b>セリフ・コメント・補足</b>の吹き出し。'},
-{id:'thought',cat:'illust',n:'思考吹き出し',e:'Thought Bubble',use:'<b>内心・疑問・アイデア</b>のもやっとした吹き出し。'},
-{id:'ribbon',cat:'illust',n:'リボン',e:'Ribbon',use:'<b>賞・見出し・特別感</b>の帯。'},
-{id:'lightning',cat:'illust',n:'稲妻',e:'Lightning',use:'<b>急・警告・エネルギー</b>の記号。'},
-{id:'spiral',cat:'illust',n:'渦巻き',e:'Spiral',use:'<b>思考・ぐるぐる・めまい</b>の表現。'},
-{id:'cloud',cat:'illust',n:'雲',e:'Cloud',use:'<b>空・ふわふわ・曖昧</b>の雲。'},
-{id:'sun',cat:'illust',n:'太陽',e:'Sun',use:'<b>明るい・良い・夏</b>の太陽。'},
-{id:'flower',cat:'illust',n:'花',e:'Flower',use:'<b>成長・お祝い・やわらかい印象</b>。'},
-{id:'heart',cat:'illust',n:'ハート',e:'Heart',use:'<b>好き・お気に入り・感謝</b>。'},
-{id:'sparkle',cat:'illust',n:'きらめき星',e:'Sparkle ✦',use:'<b>きらきら・新着・魔法っぽい強調</b>。'},
-{id:'cursor',cat:'illust',n:'マウスカーソル',e:'Cursor Arrow',use:'<b>クリック・ここを押す</b>の手書きカーソル。'},
-{id:'moon',cat:'illust',n:'三日月',e:'Moon',use:'<b>夜・静か・幻想的</b>の三日月。'},
-{id:'lightbulb',cat:'illust',n:'電球',e:'Lightbulb',use:'<b>アイデア・ひらめき・解決</b>の定番記号。'},
-{id:'coffee',cat:'illust',n:'コーヒーカップ',e:'Coffee Cup',use:'<b>休憩・リラックス・打ち合わせ</b>の雰囲気に。'},
-{id:'pencil',cat:'illust',n:'鉛筆',e:'Pencil',use:'<b>書く・編集・メモする</b>の道具。制作中のニュアンス。'},
-{id:'megaphone',cat:'illust',n:'メガホン',e:'Megaphone',use:'<b>告知・お知らせ・拡散</b>の手書きメガホン。'},
-{id:'umbrella',cat:'illust',n:'傘',e:'Umbrella',use:'<b>守る・保険・カバー</b>の表現。リスク対策の図に。'},
-/* ===== 文字表現 ===== */
-{id:'t-whatif',cat:'text',n:'What if? レタリング',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'<b>what-if分析の題名・問いかけ</b>にそのまま使える手書き欧文。'},
-{id:'t-note',cat:'text',n:'Note + 矢印',e:'"Note" + arrow',text:{t:'Note',x:62,y:56,size:32,rot:-4},use:'<b>注釈の導入</b>。「Note」と書いて矢印で対象を指す定番。'},
-{id:'t-memo',cat:'text',n:'Memo 囲み',e:'"Memo" boxed',text:{t:'Memo',x:100,y:64,size:34,rot:2},use:'<b>覚え書き・メモ欄</b>の見出し。手描き枠で囲んだ形。'},
-{id:'t-idea',cat:'text',n:'Idea! + 星',e:'"Idea!" + star',text:{t:'Idea!',x:100,y:62,size:34,rot:-2},use:'<b>アイディア・閃き</b>の強調。星と一緒に。'},
-{id:'t-ok',cat:'text',n:'OK! + チェック',e:'"OK!" + check',text:{t:'OK!',x:100,y:60,size:38,rot:2},use:'<b>承認・完了・問題なし</b>の手書きOK。'},
-{id:'t-memo-jp',cat:'text',n:'メモ(和文)',e:'メモ',text:{t:'メモ',x:100,y:64,size:38,rot:-2},use:'<b>和文の手書き風見出し</b>。付箋+下線付き。'},
-{id:'t-idea-jp',cat:'text',n:'アイデア(和文)',e:'アイデア',text:{t:'アイデア',x:100,y:64,size:32,rot:2},use:'<b>和文アイディアの見出し</b>。星と矢印付き。'},
-{id:'t-chui',cat:'text',n:'注意(和文)',e:'注意',text:{t:'注意',x:100,y:64,size:36,rot:-2},use:'<b>注意喚起の和文ラベル</b>。三角+!付き。'},
-{id:'t-nani',cat:'text',n:'何?(和文)',e:'何?',text:{t:'何?',x:100,y:64,size:38,rot:3},use:'<b>疑問・問いかけの和文</b>。吹き出し内。'},
-{id:'t-exclaim',cat:'text',n:'! エクスクラメーション',e:'!',text:{t:'!',x:100,y:68,size:58,rot:-3},use:'<b>注意・強調・気づき</b>の手書きビックリ。'},
-{id:'t-thanks',cat:'text',n:'ありがとう(和文)',e:'ありがとう',text:{t:'ありがとう',x:100,y:62,size:28,rot:-2},use:'<b>感謝の和文レタリング</b>。ハート付き。'},
-{id:'t-sugoi',cat:'text',n:'すごい!(和文)',e:'すごい!',text:{t:'すごい!',x:100,y:62,size:32,rot:2},use:'<b>驚き・称賛の和文</b>。星付き。'},
-{id:'t-naruhodo',cat:'text',n:'なるほど(和文)',e:'なるほど',text:{t:'なるほど',x:100,y:62,size:30,rot:-2},use:'<b>納得・理解の和文</b>。気づきのメモに。'},
-{id:'t-hai',cat:'text',n:'はい(和文)',e:'はい',text:{t:'はい',x:100,y:62,size:40,rot:-3},use:'<b>肯定・返事の和文</b>。チェック付き。'}
+/* ===== Annotation marks ===== */
+{id:'arrow-r',cat:'mark',n:'Curved Arrow',e:'Curved Arrow →',use:'Hand-drawn cue for <b>flow, direction, next steps</b> — the classic "this way!" mark.'},
+{id:'arrow-bent',cat:'mark',n:'Bent Arrow',e:'Bent Arrow ↩',use:'<b>Back, redo, or redirect</b> — softer than a straight arrow.'},
+{id:'arrow-dbl',cat:'mark',n:'Double Arrow',e:'Double Arrow ⇄',use:'Shows <b>mutual exchange, comparison, swapping</b> — scenario A⇄B.'},
+{id:'uline-wave',cat:'mark',n:'Wavy Underline',e:'Wavy Underline',use:'<b>Emphasis underline for headings</b> — more hand-drawn feel than a straight line.'},
+{id:'uline-dbl',cat:'mark',n:'Double Underline',e:'Double Underline',use:'<b>Double emphasis for key points</b> — more formal than the wavy one.'},
+{id:'circle-loop',cat:'mark',n:'Circle Mark',e:'Circle Mark ○',use:'<b>Attention / look-here loop</b> — the classic circle around text or figures.'},
+{id:'box-loop',cat:'mark',n:'Box Mark',e:'Box Mark ▭',use:'<b>Encloses ranges or blocks</b> — for rectangular targets.'},
+{id:'check',cat:'mark',n:'Check',e:'Check ✓',use:'Hand-drawn check for <b>done / OK / selected</b>.'},
+{id:'cross',cat:'mark',n:'Cross',e:'Cross ✗',use:'Hand-drawn cross for <b>negation, errors, exclusion</b>.'},
+{id:'star',cat:'mark',n:'Star',e:'Star ★',use:'Hand-drawn star for <b>favorites, importance, new items</b>.'},
+{id:'highlight',cat:'mark',n:'Highlight Bar',e:'Highlight Bar',use:'<b>Marker-pen emphasis band</b> — lay it under text.'},
+{id:'sticky',cat:'mark',n:'Sticky Note',e:'Sticky Note',use:'<b>Memo / side-note paste-on</b> — for small annotations.'},
+{id:'double-circle',cat:'mark',n:'Double Circle',e:'Double Circle ◎',use:'<b>Critical / must-see emphasis</b> — a staple of Japanese-style documents.'},
+{id:'divider',cat:'mark',n:'Wavy Divider',e:'Wavy Divider',use:'<b>Section break / decorative rule</b> — between slides or sections.'},
+{id:'elbow',cat:'mark',n:'Elbow Arrow',e:'Elbow Arrow ⤷',use:'<b>References within diagrams, pointing to other blocks</b> — more diagram-like than curved arrows.'},
+{id:'arrow-straight',cat:'mark',n:'Straight Arrow',e:'Arrow →',use:'<b>Direct flow, transitions, ordering</b> — harder and more diagrammatic than the curved arrow.'},
+{id:'checkbox',cat:'mark',n:'Checkbox',e:'Checkbox ☑',use:'<b>Choices, task lists, ON/OFF marks</b> — a UI-like symbol.'},
+{id:'strike',cat:'mark',n:'Strikethrough',e:'Strikethrough',use:'Diagonal line marking <b>deletion, correction, rejected ideas</b> — overlay on text.'},
+{id:'dots',cat:'mark',n:'Ellipsis',e:'Ellipsis …',use:'Dots for <b>omission, continuation, hesitation</b> — an unfinished feel.'},
+{id:'arrow-up',cat:'mark',n:'Up Arrow',e:'Arrow ↑',use:'<b>Rising, growth, upward direction</b> — chart climbs or rank-ups.'},
+{id:'uline-straight',cat:'mark',n:'Straight Underline',e:'Straight Underline',use:'<b>Tidy emphasis underline</b> — more formal hand-writing than the wavy one.'},
+/* ===== Illustrations & doodles ===== */
+{id:'bubble',cat:'illust',n:'Speech Bubble',e:'Speech Bubble',use:'Bubble for <b>speech, comments, annotations</b>.'},
+{id:'thought',cat:'illust',n:'Thought Bubble',e:'Thought Bubble',use:'Cloudy bubble for <b>inner thoughts, questions, ideas</b>.'},
+{id:'ribbon',cat:'illust',n:'Ribbon',e:'Ribbon',use:'Band for <b>awards, headings, special callouts</b>.'},
+{id:'lightning',cat:'illust',n:'Lightning',e:'Lightning',use:'Symbol of <b>urgency, warning, energy</b>.'},
+{id:'spiral',cat:'illust',n:'Spiral',e:'Spiral',use:'Expresses <b>thinking, spinning, dizziness</b>.'},
+{id:'cloud',cat:'illust',n:'Cloud',e:'Cloud',use:'Cloud for <b>sky, fluffiness, vagueness</b>.'},
+{id:'sun',cat:'illust',n:'Sun',e:'Sun',use:'Sun for <b>brightness, goodness, summer</b>.'},
+{id:'flower',cat:'illust',n:'Flower',e:'Flower',use:'For <b>growth, celebration, softness</b>.'},
+{id:'heart',cat:'illust',n:'Heart',e:'Heart',use:'For <b>love, favorites, gratitude</b>.'},
+{id:'sparkle',cat:'illust',n:'Sparkle',e:'Sparkle ✦',use:'For <b>glitter, newness, magical emphasis</b>.'},
+{id:'cursor',cat:'illust',n:'Cursor Arrow',e:'Cursor Arrow',use:'Hand-drawn cursor for <b>click here / press this</b>.'},
+{id:'moon',cat:'illust',n:'Crescent Moon',e:'Moon',use:'Crescent for <b>night, quiet, dreaminess</b>.'},
+{id:'lightbulb',cat:'illust',n:'Lightbulb',e:'Lightbulb',use:'The classic symbol for <b>ideas, insights, solutions</b>.'},
+{id:'coffee',cat:'illust',n:'Coffee Cup',e:'Coffee Cup',use:'For a <b>break, relaxation, casual meeting</b> mood.'},
+{id:'pencil',cat:'illust',n:'Pencil',e:'Pencil',use:'Tool for <b>writing, editing, noting</b> — a work-in-progress nuance.'},
+{id:'megaphone',cat:'illust',n:'Megaphone',e:'Megaphone',use:'Hand-drawn megaphone for <b>announcements, spreading the word</b>.'},
+{id:'umbrella',cat:'illust',n:'Umbrella',e:'Umbrella',use:'Expresses <b>protection, insurance, coverage</b> — for risk-mitigation diagrams.'},
+/* ===== Text lettering ===== */
+{id:'t-whatif',cat:'text',n:'"What if?" lettering',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'Hand-lettered English usable as-is for <b>what-if analysis titles and questions</b>.'},
+{id:'t-note',cat:'text',n:'"Note" + arrow',e:'"Note" + arrow',text:{t:'Note',x:62,y:56,size:32,rot:-4},use:'<b>Introduces an annotation</b> — write "Note" and point at the target.'},
+{id:'t-memo',cat:'text',n:'"Memo" boxed',e:'"Memo" boxed',text:{t:'Memo',x:100,y:64,size:34,rot:2},use:'Heading for <b>memos and note areas</b> — boxed in a hand-drawn frame.'},
+{id:'t-idea',cat:'text',n:'"Idea!" + star',e:'"Idea!" + star',text:{t:'Idea!',x:100,y:62,size:34,rot:-2},use:'Emphasizes <b>ideas and flashes of insight</b> — with a star.'},
+{id:'t-ok',cat:'text',n:'"OK!" + check',e:'"OK!" + check',text:{t:'OK!',x:100,y:60,size:38,rot:2},use:'Hand-written OK for <b>approval, completion, all-good</b>.'},
+{id:'t-memo-jp',cat:'text',n:'"メモ" Japanese lettering',e:'メモ',text:{t:'メモ',x:100,y:64,size:38,rot:-2},use:'Hand-drawn style Japanese heading ("memo") — with sticky note and underline.'},
+{id:'t-idea-jp',cat:'text',n:'"アイデア" Japanese lettering',e:'アイデア',text:{t:'アイデア',x:100,y:64,size:32,rot:2},use:'Japanese "idea" heading — with star and arrow.'},
+{id:'t-chui',cat:'text',n:'"注意" Japanese lettering',e:'注意',text:{t:'注意',x:100,y:64,size:36,rot:-2},use:'Japanese warning label ("caution") — with triangle and exclamation mark.'},
+{id:'t-nani',cat:'text',n:'"何?" Japanese lettering',e:'何?',text:{t:'何?',x:100,y:64,size:38,rot:3},use:'Japanese question phrase ("what?") — inside a speech bubble.'},
+{id:'t-exclaim',cat:'text',n:'"!" exclamation',e:'!',text:{t:'!',x:100,y:68,size:58,rot:-3},use:'Hand-drawn exclamation for <b>attention, emphasis, realization</b>.'},
+{id:'t-thanks',cat:'text',n:'"ありがとう" Japanese lettering',e:'ありがとう',text:{t:'ありがとう',x:100,y:62,size:28,rot:-2},use:'Japanese thank-you lettering — with a heart.'},
+{id:'t-sugoi',cat:'text',n:'"すごい!" Japanese lettering',e:'すごい!',text:{t:'すごい!',x:100,y:62,size:32,rot:2},use:'Japanese praise / amazement ("amazing!") — with a star.'},
+{id:'t-naruhodo',cat:'text',n:'"なるほど" Japanese lettering',e:'なるほど',text:{t:'なるほど',x:100,y:62,size:30,rot:-2},use:'Japanese "I see / indeed" — for insight memos.'},
+{id:'t-hai',cat:'text',n:'"はい" Japanese lettering',e:'はい',text:{t:'はい',x:100,y:62,size:40,rot:-3},use:'Japanese "yes" affirmation — with a check.'}
 ];
 
-/* ストローク定義を各idに割当 */
+/* Stroke definitions assigned per id */
 const S = {};
 S['arrow-r'] = (()=>{
   const ax=Math.atan2(60-90,138-92);
@@ -174,7 +174,7 @@ S['moon'] = [
   {pts:pts_arc(102,60,38,0.7,5.6,30)},
   {pts:pts_arc(116,60,30,5.4,1.1,26)}
 ];
-/* 文字デコレーション */
+/* Text decorations */
 S['t-whatif'] = [{pts:pts_wave(48,152,86,6,2.4,36)}];
 S['t-note'] = [
   {pts:pts_qbez(V(120,96),V(96,78),V(78,62))},
@@ -248,17 +248,17 @@ S['t-hai'] = [{pts:pts_wave(46,154,92,5,2.2,32)},{pts:pts_line(150,30,158,38,4)}
 S['t-exclaim'] = [{pts:pts_wave(58,140,98,5,2.2,30)}];
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37});
 
-/* ================= レンダラー ================= */
+/* ================= Renderer ================= */
 const FONT = "'Hiragino Maru Gothic ProN','Hiragino Maru Gothic','Hiragino Sans','Yu Gothic',sans-serif";
 const OPTS = {rough:1.5, width:3.4, color:'auto', double:false, warp:7.5, pressure:100, anim:true};
 const PALETTE = [
-  {k:'auto',label:'自動(テーマ連動)',v:'currentColor'},
-  {k:'ink',label:'ブラック',v:'#3a3630'},
-  {k:'blue',label:'ブルー',v:'#2f5fb3'},
-  {k:'red',label:'レッド',v:'#c0392b'},
-  {k:'green',label:'グリーン',v:'#1e7a4f'},
-  {k:'purple',label:'パープル',v:'#7b4bb0'},
-  {k:'orange',label:'オレンジ',v:'#d97b29'}
+  {k:'auto',label:'Auto (follows theme)',v:'currentColor'},
+  {k:'ink',label:'Black',v:'#3a3630'},
+  {k:'blue',label:'Blue',v:'#2f5fb3'},
+  {k:'red',label:'Red',v:'#c0392b'},
+  {k:'green',label:'Green',v:'#1e7a4f'},
+  {k:'purple',label:'Purple',v:'#7b4bb0'},
+  {k:'orange',label:'Orange',v:'#d97b29'}
 ];
 
 function jitterPts(pts,j,rng){return pts.map(p=>({x:p.x+(rng()*2-1)*j,y:p.y+(rng()*2-1)*j}))}
@@ -284,7 +284,7 @@ function rawD(pts){
   if(pts.length<2) return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
   return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
 }
-/* 平滑化曲線上の密な点列をサンプル(smoothDと同じ幾何) */
+/* Sample a dense polyline along the smoothed curve (same geometry as smoothD) */
 function smoothPts(pts, per=5){
   if(pts.length<3) return pts.slice();
   const out=[pts[0]];
@@ -299,7 +299,7 @@ function smoothPts(pts, per=5){
   return out;
 }
 function pathLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);return L}
-/* 筆圧テーパー: 密点列→幅が変わるリボンの塗りポリゴン。両端が細く中央が太い */
+/* Pressure taper: dense polyline -> variable-width ribbon fill polygon; thin at both ends, thick mid-stroke */
 function ribbonD(pts, wBase, taper, rng, phase){
   const n=pts.length; if(n<2)return'';
   const cum=[0];
@@ -308,7 +308,7 @@ function ribbonD(pts, wBase, taper, rng, phase){
   for(let i=0;i<n;i++){
     const t=cum[i]/total;
     const prof=(1-taper)+taper*Math.pow(Math.sin(Math.PI*t),0.75);
-    /* 長さ方向の圧力揺らぎ — ペンを押す強さが途中で変わる感じ */
+    /* Pressure wobble along the length — as if pen pressure varies mid-stroke */
     const wob=1+0.16*Math.sin(t*Math.PI*2.5+phase);
     const w=wBase*prof*wob*(0.82+rng()*0.36);
     const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];
@@ -322,7 +322,7 @@ function ribbonD(pts, wBase, taper, rng, phase){
   for(let i=n-1;i>=0;i--)d+=` L ${R[i].x.toFixed(1)} ${R[i].y.toFixed(1)}`;
   return d+' Z';
 }
-/* 手書き文字: 1文字ずつ微小回転+位置ズレ */
+/* Hand-written text: tiny per-character rotation + positional offset */
 function jitterText(t, seed){
   const rng=mulberry32((seed^0x9e3779b9)>>>0);
   return [...t.t].map(ch=>{
@@ -331,11 +331,12 @@ function jitterText(t, seed){
   }).join('');
 }
 function colorVal(){const p=PALETTE.find(p=>p.k===OPTS.color);return p?p.v:'currentColor'}
-/* ダークテーマ時は半透明塗りの視認性を上げる(rgbaのαを増幅) */
+/* Boost translucent-fill visibility on dark themes (amplify rgba alpha) */
 function isDarkTheme(){
+  if(typeof document==='undefined')return false;
   const t=document.documentElement.dataset.theme;
   if(t==='dark')return true; if(t==='light')return false;
-  return matchMedia('(prefers-color-scheme: dark)').matches;
+  return typeof matchMedia!=='undefined'&&matchMedia('(prefers-color-scheme: dark)').matches;
 }
 function fillFor(c){
   if(!isDarkTheme())return c;
@@ -367,7 +368,7 @@ function renderInner(d, seed){
     const op = (OPTS.double?0.55:0.95)*(s.o||1);
     for(let k=0;k<passes;k++){
       let jp = jitterPts(base,j,rng);
-      /* ペン先のはね: 開いたストロークの両端を接線方向に伸ばす */
+      /* Pen flick: extend open-stroke ends along the tangent direction */
       if(!s.closed && !s.raw && jp.length>2){
         const ext=1.5+rng()*3.5;
         const dir=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{x:dx/l*ext,y:dy/l*ext}};
@@ -376,7 +377,7 @@ function renderInner(d, seed){
       }
       const wNum = OPTS.width*(s.w||1);
       if(s.raw || s.closed){
-        /* 塗りは別ジッターで描く — 縁が線と微妙にズレて「手で塗った」感じになる */
+        /* Fill is drawn with separate jitter — its edge offsets slightly from the stroke for a hand-painted feel */
         if(s.fill){
           const fj=jitterPts(base,j*0.5,rng);
           inner+=`<path d="${s.raw?rawD(fj):smoothD(fj)}" fill="${fillFor(s.fill)}" opacity="${(op*0.9).toFixed(2)}"/>`;
@@ -404,12 +405,12 @@ function renderInner(d, seed){
   return defs+inner;
 }
 function renderSVG(d, seed){
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none"><title>${d.n} — 手書きSVG素材</title>${renderInner(d,seed)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none"><title>${d.n} — hand-drawn SVG doodle</title>${renderInner(d,seed)}</svg>`;
 }
 
-/* ================= カード描画 ================= */
+/* ================= Card rendering ================= */
 
-/* ================= 公開API ================= */
+/* ================= Public API ================= */
 function soloSVG(id, uid, vb, par){
   const d=(typeof DMAP!=='undefined'?DMAP[id]:null)||DOODLES.find(x=>x.id===id);
   if(!d)return '';
@@ -417,7 +418,7 @@ function soloSVG(id, uid, vb, par){
   if(d.seed===undefined)d.seed=1000+DOODLES.indexOf(d)*37;
   const seed=d.seed+(uid?uid.length*37+911:0);
   const pr=par?` preserveAspectRatio="${par}"`:'';
-  return `<svg class="da" data-d="${id}" data-seed="${seed}" data-uid="${uid||''}" viewBox="${vb||'0 0 200 120'}"${pr} overflow="visible" xmlns="http://www.w3.org/2000/svg"><title>${d.n} — 手書きSVG素材</title>${renderInner(d,seed,uid||'hd')}</svg>`;
+  return `<svg class="da" data-d="${id}" data-seed="${seed}" data-uid="${uid||''}" viewBox="${vb||'0 0 200 120'}"${pr} overflow="visible" xmlns="http://www.w3.org/2000/svg"><title>${d.n} — hand-drawn SVG doodle</title>${renderInner(d,seed,uid||'hd')}</svg>`;
 }
 const boilTimers2=new WeakMap();
 const RM=(typeof matchMedia!=='undefined')?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
@@ -425,7 +426,7 @@ function rerender(svg,seed){
   const d=DOODLES.find(x=>x.id===svg.dataset.d);if(!d)return;
   if(!d.strokes)d.strokes=S[d.id]||[];
   if(d.seed===undefined)d.seed=1000+DOODLES.indexOf(d)*37;
-  svg.innerHTML=`<title>${d.n} — 手書きSVG素材</title>`+renderInner(d,seed,svg.dataset.uid||'hd');
+  svg.innerHTML=`<title>${d.n} — hand-drawn SVG doodle</title>`+renderInner(d,seed,svg.dataset.uid||'hd');
 }
 const HanddrawnSVG={
   svg:(id,opts)=>{const o=opts||{};return soloSVG(id,o.uid,o.vb,o.par)},
