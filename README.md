@@ -29,7 +29,7 @@ The strongest usage pattern: **strict Swiss grid underneath, sparse hand-drawn a
 Five ready-made posters ship in <a href="skills/handdrawing-skill/catalog/">catalog/</a> — open them in a browser and hover the annotations.
 
 <p align="center">
-  <img src="media/swiss-trio.png" alt="Swiss design samples — service poster, event poster, spec sheet" width="100%">
+  <img src="media/swiss-series.png" alt="Swiss design samples — five posters" width="100%">
 </p>
 
 | file | piece |
