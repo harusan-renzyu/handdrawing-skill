@@ -1,0 +1,13 @@
+{
+  "name": "harusan-renzyu",
+  "owner": {
+    "name": "harusan-renzyu"
+  },
+  "plugins": [
+    {
+      "name": "handdrawing-skill",
+      "source": "./",
+      "description": "Hand-drawn style generative SVG doodles for web pages — 52 assets, boil hover animation, Swiss-design samples."
+    }
+  ]
+}

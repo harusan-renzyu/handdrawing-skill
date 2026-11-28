@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#swiss-design-samples">Swiss samples</a> · <a href="SKILL.md">Skill reference</a>
+  <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#swiss-design-samples">Swiss samples</a> · <a href="skills/handdrawing-skill/SKILL.md">Skill reference</a>
 </p>
 
 ---
@@ -21,12 +21,12 @@
 
 <p align="center"><a href="media/boil-demo.mp4">▶ full quality video (mp4)</a></p>
 
-Open <a href="demo.html">demo.html</a> locally to feel it yourself — while hovered, every stroke re-renders with shifting seeds, the classic hand-drawn "boil" effect used in real pen-and-paper animation.
+Open <a href="skills/handdrawing-skill/demo.html">demo.html</a> locally to feel it yourself — while hovered, every stroke re-renders with shifting seeds, the classic hand-drawn "boil" effect used in real pen-and-paper animation.
 
 ## Swiss design samples
 
 The strongest usage pattern: **strict Swiss grid underneath, sparse hand-drawn annotation layer on top.**
-Three ready-made posters ship in <a href="catalog/">catalog/</a> — open them in a browser and hover the annotations.
+Three ready-made posters ship in <a href="skills/handdrawing-skill/catalog/">catalog/</a> — open them in a browser and hover the annotations.
 
 <p align="center">
   <img src="media/swiss-trio.png" alt="Swiss design samples — service poster, event poster, spec sheet" width="100%">
@@ -34,18 +34,28 @@ Three ready-made posters ship in <a href="catalog/">catalog/</a> — open them i
 
 | file | piece |
 |---|---|
-| `catalog/swiss.html` | Service poster — "Hand-Drawn SVG." |
-| `catalog/swiss2.html` | Typographic event poster — "26.03" |
-| `catalog/swiss3.html` | Editorial spec sheet — Nº 002 |
+| `skills/handdrawing-skill/catalog/swiss.html` | Service poster — "Hand-Drawn SVG." |
+| `skills/handdrawing-skill/catalog/swiss2.html` | Typographic event poster — "26.03" |
+| `skills/handdrawing-skill/catalog/swiss3.html` | Editorial spec sheet — Nº 002 |
 
 ## Install
 
-```bash
-git clone https://github.com/harusan-renzyu/handdrawing-skill.git
-cp -r handdrawing-skill ~/.claude/skills/handdrawing-skill
+**One command** inside a Claude Code session (v2.1.275+):
+
+```
+/plugin install handdrawing-skill --marketplace harusan-renzyu/handdrawing-skill
 ```
 
-Or copy into a project's `.claude/skills/` — `SKILL.md` is picked up automatically.
+Or from the shell:
+
+```bash
+claude plugin marketplace add harusan-renzyu/handdrawing-skill
+claude plugin install handdrawing-skill@harusan-renzyu
+```
+
+Updates arrive with `claude plugin update`. Manual alternative: clone the repo and copy `skills/handdrawing-skill/` into `~/.claude/skills/` — no plugin machinery needed.
+
+**No Claude Code?** The engine is a single dependency-free JS file — grab [`skills/handdrawing-skill/engine/handdrawn.js`](skills/handdrawing-skill/engine/handdrawn.js), drop it into any web project, and use it standalone (see Usage below). Works in any browser or Node.
 
 ## Usage
 
@@ -55,12 +65,12 @@ Or copy into a project's `.claude/skills/` — `SKILL.md` is picked up automatic
 <script>HanddrawnSVG.hydrate(); HanddrawnSVG.enableBoil();</script>
 ```
 
-- **`engine/handdrawn.js`** — the engine with all 52 doodles built in. Copy this one file into any project.
-- **`example.html`** — minimal usage example
-- **`catalog/index.html`** — full asset browser: tune roughness / width / color / pressure with sliders, copy SVG markup or transparent PNGs straight into your documents
+- **`skills/handdrawing-skill/engine/handdrawn.js`** — the engine with all 52 doodles built in. Copy this one file into any project.
+- **`skills/handdrawing-skill/example.html`** — minimal usage example
+- **`skills/handdrawing-skill/catalog/index.html`** — full asset browser: tune roughness / width / color / pressure with sliders, copy SVG markup or transparent PNGs straight into your documents
 
 Key API: `HanddrawnSVG.svg(id)` → reproducible SVG string · `hydrate()` · `enableBoil()` · `opts({rough, width, pressure, color})`.
-Full asset list, custom-doodle authoring and design guidance in **[SKILL.md](SKILL.md)**.
+Full asset list, custom-doodle authoring and design guidance in **[SKILL.md](skills/handdrawing-skill/SKILL.md)**.
 
 ## Why it looks hand-drawn
 

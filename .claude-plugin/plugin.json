@@ -1,0 +1,12 @@
+{
+  "name": "handdrawing-skill",
+  "displayName": "Hand-Drawn SVG Doodles",
+  "description": "Generate hand-drawn style SVG doodles (arrows, circles, checks, stars, speech bubbles, illustrations, lettering) for web pages. 52 built-in doodles, zero dependencies, with boil hover animation and Swiss-design annotation samples.",
+  "author": {
+    "name": "harusan-renzyu"
+  },
+  "homepage": "https://github.com/harusan-renzyu/handdrawing-skill",
+  "repository": "https://github.com/harusan-renzyu/handdrawing-skill",
+  "license": "MIT",
+  "keywords": ["svg", "hand-drawn", "doodles", "annotations", "design", "frontend"]
+}
