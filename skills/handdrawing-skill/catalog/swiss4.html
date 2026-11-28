@@ -9,6 +9,7 @@ body{background:#e8e4db;font-family:'Helvetica Neue',Helvetica,Arial,'Hiragino S
 .note{position:absolute;pointer-events:auto;z-index:5}
 .note svg{width:100%;height:100%;display:block;overflow:visible}
 .note.red{color:var(--red)}
+.note[data-doodle="circle-loop"] path{stroke-width:1.8}
 @media(max-width:640px){.sheet{height:auto;min-height:760px}.note{display:none}}
 
 .kick{position:absolute;left:64px;top:56px;font-size:12px;letter-spacing:.24em;font-weight:700;color:var(--ink)}
@@ -17,9 +18,12 @@ body{background:#e8e4db;font-family:'Helvetica Neue',Helvetica,Arial,'Hiragino S
 .title{position:absolute;left:64px;top:420px;font-size:44px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
 .meta{position:absolute;left:64px;top:620px;display:flex;gap:64px;font-size:13px;line-height:2;color:var(--ink)}
 .meta b{display:block;font-size:10px;letter-spacing:.2em;color:var(--gray);text-transform:uppercase;margin-bottom:6px}
-.redbar{position:absolute;right:64px;top:56px;width:120px;height:520px;background:var(--red)}
+.redbar{position:absolute;right:64px;top:56px;width:64px;height:364px;background:var(--red)}
 .foot{position:absolute;left:64px;bottom:48px;right:64px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
 .rule{position:absolute;left:64px;right:64px;bottom:96px;border-top:1px solid var(--ink)}
+.marginalia{position:absolute;left:88px;right:64px;top:804px;display:flex;justify-content:space-between;align-items:baseline;color:var(--gray)}
+.fnote{font-size:10px;letter-spacing:.08em;line-height:1.2}
+.figcap{position:absolute;right:30px;top:2px;transform:translateX(50%);font-size:9px;letter-spacing:.18em;line-height:1.2;text-transform:uppercase;text-align:center}
 @media(max-width:640px){.bigdate{font-size:120px;top:100px}.redbar{height:200px}.meta{flex-direction:column;gap:20px;top:auto;bottom:140px}}
 
 </style></head><body>
@@ -34,14 +38,18 @@ body{background:#e8e4db;font-family:'Helvetica Neue',Helvetica,Arial,'Hiragino S
     <div><b>Entry</b>無料</div>
   </div>
   <div class="redbar"></div>
+  <div class="marginalia">
+    <div class="fnote">入場は当日先着順</div>
+    <div class="figcap">fig. 1 — vitruvian man</div>
+  </div>
   <div class="rule"></div>
   <div class="foot"><span>Swiss grid × scholarly marginalia</span><span>handdrawing-skill</span></div>
   <!-- 手書き注釈層 -->
-  <div class="note red" data-doodle="circle-loop" style="left:30px;top:80px;width:560px;height:280px"></div>
-  <div class="note" data-doodle="manicule" style="right:64px;top:96px;width:150px;transform:scaleX(-1) rotate(8deg)"></div>
-  <div class="note red" data-doodle="asterism" style="left:64px;bottom:190px;width:90px"></div>
-  <div class="note" data-doodle="dagger" style="right:220px;top:330px;width:34px;transform:rotate(6deg)"></div>
-  <div class="note" data-doodle="vitruvian" style="right:56px;bottom:110px;width:130px;opacity:0.9"></div>
+  <div class="note red" data-doodle="circle-loop" data-par="none" style="left:-338px;top:8px;width:1330px;height:420px"></div>
+  <div class="note red" data-doodle="manicule" style="left:324.4px;top:466.9px;width:150px;transform:scaleX(-1) rotate(5deg)"></div>
+  <div class="note" data-doodle="dagger" data-vb="60 0 80 120" style="left:391px;top:650px;width:14px;color:var(--ink)"></div>
+  <div class="note" data-doodle="dagger" data-vb="60 0 80 120" style="left:64px;top:800px;width:14px;color:var(--ink)"></div>
+  <div class="note" data-doodle="vitruvian" style="right:34px;top:720px;width:120px;opacity:0.9"></div>
 
 <script>
 /* ================= ジオメトリ・乱数(カタログと同一エンジン) ================= */
