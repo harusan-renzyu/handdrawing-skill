@@ -27,14 +27,14 @@ table.spec td:first-child{font-weight:700;letter-spacing:.08em;width:180px;font-
 </style></head><body>
 <div class="sheet">
 
-  <div class="masthead"><h1>生成仕様書 Nº 002</h1><span>Specification — 2026</span></div>
+  <div class="masthead"><h1>Spec Sheet Nº 002</h1><span>Specification — 2026</span></div>
   <div class="redsq"></div>
   <div class="cols">
-    <div><h2>原理</h2><p>線はベジェではなく乱数で揺らいだ点列として生成される。シードを固定すれば同じ形が再現され、シードを回せば手描きの沸騰になる。</p><p>開いた線は幅の変わるリボンとして描かれ、ペンの筆圧——入りと抜きの細り——を再現する。</p></div>
-    <div><h2>使い方</h2><p>注釈はレイヤーとして使う。見出しを囲み、矢印で指し、余白にメモを落とす。全面に散らすな。疎な配置は意図に見え、密な配置はただの散らかりに見える。</p><p>色は本文に寄せるか、単色の赤に絞る。モノクロ+1アクセントがもっとも締まる。</p></div>
+    <div><h2>Principles</h2><p>Strokes are generated not as béziers but as point arrays shaken by seeded randomness. Fix the seed and the shape reproduces exactly; rotate seeds and you get the hand-drawn boil.</p><p>Open strokes render as variable-width ribbons, reproducing pen pressure — thin at entry and exit, bold in the middle.</p></div>
+    <div><h2>Usage</h2><p>Use annotations as a layer: circle the headings, point with arrows, drop notes in the margins. Never scatter them everywhere — sparse reads as intent, dense reads as mess.</p><p>Keep ink to the text color, or a single red. Monochrome plus one accent is the tightest combination.</p></div>
   </div>
   <table class="spec">
-    <tr><td>Engine</td><td>handdrawn.js — 25KB、依存ゼロ、オフライン</td></tr>
+    <tr><td>Engine</td><td>handdrawn.js — 25KB, zero dependencies, offline</td></tr>
     <tr><td>Assets</td><td>52 doodles — marks / illustrations / lettering</td></tr>
     <tr><td>Output</td><td>SVG copy / transparent PNG</td></tr>
   </table>
@@ -42,9 +42,9 @@ table.spec td:first-child{font-weight:700;letter-spacing:.08em;width:180px;font-
   <!-- 手書き注釈層 -->
   <div class="note red" data-doodle="uline-wave" style="left:56px;top:96px;width:300px;height:60px"></div>
   <div class="note red" data-doodle="arrow-bent" style="left:560px;top:56px;width:110px;transform:rotate(-8deg)"></div>
-  <div class="note" data-doodle="t-idea-jp" style="right:190px;top:190px;width:130px;transform:rotate(-5deg)"></div>
+  <div class="note" data-doodle="t-idea" style="left:150px;top:420px;width:110px;transform:rotate(-5deg)"></div>
   <div class="note red" data-doodle="check" style="left:600px;bottom:132px;width:56px;height:36px"></div>
-  <div class="note" data-doodle="t-naruhodo" style="left:620px;top:330px;width:150px;transform:rotate(3deg)"></div>
+  <div class="note" data-doodle="t-ok" style="left:620px;top:330px;width:150px;transform:rotate(3deg)"></div>
 
 <script>
 /* ================= ジオメトリ・乱数(カタログと同一エンジン) ================= */
@@ -64,6 +64,8 @@ function pts_cloud(cx,cy,s,n=44){const p=[];for(let i=0;i<=n;i++){const a=i/n*Ma
 
 /* ================= 素材データ(スイスモード用サブセット+注釈用) ================= */
 const DOODLES = [
+{id:'t-ok',n:'t-ok'},
+{id:'t-idea',n:'t-idea'},
 {id:'arrow-r',n:'矢印'},{id:'arrow-straight',n:'直線矢印'},{id:'elbow',n:'L字矢印'},
 {id:'uline-wave',n:'波下線'},{id:'uline-dbl',n:'二重下線'},{id:'circle-loop',n:'丸囲み'},{id:'box-loop',n:'四角囲み'},{id:'double-circle',n:'二重丸'},
 {id:'check',n:'チェック'},{id:'cross',n:'バツ'},{id:'star',n:'星'},{id:'highlight',n:'マーカー'},
@@ -224,6 +226,8 @@ S['s-line']=[{pts:pts_line(8,20,192,20,30)}];
 S['s-note']=[{pts:pts_wave(46,154,98,3,2,26)}];
 S['s-no']=[{pts:pts_wave(50,150,90,3.5,2.5,26)}];
 const TEXTS = {
+ 't-idea':{t:'Idea!',x:100,y:62,size:34,rot:-2},
+ 't-ok':{t:'OK!',x:100,y:60,size:38,rot:2},
  't-memo-jp':{t:'メモ',x:100,y:64,size:38,rot:-2},
  't-naruhodo':{t:'なるほど',x:100,y:62,size:30,rot:-2},
  't-idea-jp':{t:'アイデア',x:100,y:64,size:32,rot:2},
