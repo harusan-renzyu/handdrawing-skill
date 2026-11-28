@@ -1,26 +1,35 @@
 # handdrawing-skill
 
-手書き風SVGドードルをジェネレーティブに生成する **Claude Code スキル**。52点の素材(注釈マーク・イラスト・和文/欧文レタリング)を収録。オフライン・依存ゼロ・MITライセンス。
+A **Claude Code skill** that generates hand-drawn style SVG doodles programmatically — 52 assets (annotation marks, illustrations, Japanese/English lettering). Zero dependencies, fully offline, MIT licensed.
 
-![カタログ](screenshots/catalog.png)
+![catalog](screenshots/catalog.png)
 
-## インストール(Claude Code)
+## Boil animation — hover and the ink comes alive
+
+https://github.com/harusan-renzyu/handdrawing-skill/assets/demo-video
+
+**[▶ Watch the boil demo video](screenshots/boil-demo.mp4)** — lines re-render with shifting seeds while hovered, the classic hand-drawn "boil" effect. Also try it live in `demo.html`.
+
+## Install (Claude Code)
 
 ```bash
-# スキルとして配置
 git clone https://github.com/harusan-renzyu/handdrawing-skill.git
 cp -r handdrawing-skill ~/.claude/skills/handdrawing-skill
 ```
 
-または project 単位なら `.claude/skills/` にコピー。`SKILL.md` が自動認識される。
+Or copy into `.claude/skills/` for a single project. `SKILL.md` is picked up automatically.
 
-## スクリーンショット
+## Swiss-design samples
 
-| 素材カタログ | サービスLP | スイスポスター |
+The strongest usage pattern: **strict Swiss grid + sparse hand-drawn annotation layer**. Three ready-made posters in `catalog/`:
+
+| `swiss.html` | `swiss2.html` | `swiss3.html` |
 |---|---|---|
-| ![カタログ](screenshots/catalog-illust.png) | ![LP](screenshots/concept.png) | ![スイス](screenshots/swiss.png) |
+| Service poster "SVG." | Typographic event poster "26.03" | Editorial spec sheet Nº 002 |
 
-## 使い方(概要)
+![swiss](screenshots/swiss.png)
+
+## Usage
 
 ```html
 <script src="handdrawn.js"></script>
@@ -28,19 +37,19 @@ cp -r handdrawing-skill ~/.claude/skills/handdrawing-skill
 <script>HanddrawnSVG.hydrate(); HanddrawnSVG.enableBoil();</script>
 ```
 
-- `engine/handdrawn.js` — エンジン本体(52素材内蔵)。これ1つをプロジェクトにコピーするだけ
-- `example.html` — 最小使用例
-- `catalog/` — 全素材をブラウザでプレビューできるカタログ。`catalog/index.html` を開く。ラフさ・線幅・色・筆圧をスライダーで調整でき、SVGコード/透過PNGをそのままコピー・保存可能
+- `engine/handdrawn.js` — the engine with all 52 doodles built in. Copy this one file into your project.
+- `example.html` — minimal usage example
+- `catalog/index.html` — full asset browser: adjust roughness / width / color / pressure with sliders, copy SVG code or transparent PNGs directly
 
-詳細は [SKILL.md](SKILL.md) に記載(52素材のid一覧・デザイン指針・カスタム素材の作り方)。
+Full asset id list, custom-doodle authoring, and design guidance in [SKILL.md](SKILL.md).
 
-## 特徴
+## Features
 
-- **筆圧テーパー** — 開いた線は幅の変わるリボンとして生成。ペンの強弱を再現
-- **沸騰(boil)アニメーション** — ホバーで線が手描きらしく揺れる。`prefers-reduced-motion` 対応
-- **シード固定で再現性あり** — 同じidは常に同じ形。コピーしたSVGは座標固定済み
-- **和文レタリング対応** — ありがとう/すごい!/なるほど/はい 等
+- **Pressure taper** — open strokes render as variable-width ribbons reproducing pen pressure
+- **Boil animation** — hover makes lines wobble; respects `prefers-reduced-motion`
+- **Seeded = reproducible** — same id always renders the same shape; copied SVGs are coordinate-fixed
+- **Japanese lettering** — ありがとう / すごい! / なるほど / はい and more
 
 ## License
 
-MIT — 素材・コードともに商用・改変・再配布OK。
+MIT — assets and code are free for commercial use, modification, and redistribution.

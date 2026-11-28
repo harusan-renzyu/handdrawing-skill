@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>handdrawing-skill — boil demo</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#f5f1e8;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;height:100vh;overflow:hidden;position:relative}
+h1{position:absolute;left:64px;top:56px;font-size:76px;font-weight:700;letter-spacing:-.02em;color:#141414;line-height:1.05}
+h1 .dot{color:#E30613}
+.sub{position:absolute;left:66px;top:208px;font-size:15px;color:#6b655a;letter-spacing:.04em}
+.row{position:absolute;left:64px;right:64px;bottom:120px;display:flex;justify-content:space-between;align-items:flex-end}
+.cell{width:200px;height:150px;color:#141414;cursor:pointer}
+.cell.red{color:#E30613}
+.cap{position:absolute;left:66px;bottom:56px;font-size:11px;letter-spacing:.22em;color:#6b655a;text-transform:uppercase}
+.ring{position:absolute;left:44px;top:32px;width:380px;color:#E30613;pointer-events:none}
+.arrow{position:absolute;left:300px;top:150px;width:150px;color:#E30613}
+.note{position:absolute;right:120px;top:90px;width:170px;color:#141414;transform:rotate(-4deg)}
+[data-doodle] svg{width:100%;height:auto;display:block}
+</style></head><body>
+<h1>Hand-Drawn<br>SVG<span class="dot">.</span></h1>
+<div class="ring" data-doodle="box-loop" data-vb="0 0 200 120"></div>
+<div class="arrow" data-doodle="arrow-r"></div>
+<div class="note" data-doodle="t-memo-jp"></div>
+<p class="sub">52 generative doodles — hover and the ink starts to boil.</p>
+<div class="row">
+  <div class="cell red" data-doodle="check"></div>
+  <div class="cell" data-doodle="lightbulb"></div>
+  <div class="cell red" data-doodle="star"></div>
+  <div class="cell" data-doodle="bubble"></div>
+  <div class="cell red" data-doodle="t-thanks"></div>
+</div>
+<p class="cap">handdrawing-skill — boil animation</p>
+<script src="engine/handdrawn.js"></script>
+<script>HanddrawnSVG.hydrate();HanddrawnSVG.enableBoil();</script>
+</body></html>

@@ -1,6 +1,6 @@
 ---
 name: handdrawing-skill
-description: Generate hand-drawn style SVG doodles (arrows, circles, checks, stars, speech bubbles, illustrations, Japanese/English lettering) for web pages. Use when the user wants warm hand-drawn annotations, marker-style emphasis, doodle decorations, or sketch-like visual elements in HTML/SVG output. Includes boil (line-wobble) hover animation.
+description: Generate hand-drawn style SVG doodles (arrows, circles, checks, stars, speech bubbles, illustrations, Japanese/English lettering) for web pages. Use when the user wants warm hand-drawn annotations, marker-style emphasis, doodle decorations, or sketch-like visual elements in HTML/SVG output. Includes boil (line-wobble) hover animation and Swiss-design annotation-layer samples.
 ---
 
 # Hand-Drawn SVG Doodles
@@ -10,7 +10,9 @@ Generate hand-drawn style SVG assets programmatically. 52 built-in doodles acros
 ## Files
 
 - `engine/handdrawn.js` — the generative engine + all 52 doodle definitions. Self-contained; copy it into the user's project.
-- `catalog/` — browsable catalog pages (open `catalog/index.html`) showing every doodle with live style controls. Use it to preview or hand-copy finished SVG/PNG.
+- `catalog/` — browsable catalog pages. Open `catalog/index.html` for the full asset browser with live style controls.
+- `catalog/swiss.html`, `swiss2.html`, `swiss3.html` — **Swiss-design samples**: strict grid + grotesque type + hand-drawn annotation layer in red/black. The recommended reference for high-quality usage.
+- `demo.html` — minimal showcase used for the boil-animation video.
 - `example.html` — minimal usage example.
 
 ## Quick start
@@ -30,8 +32,8 @@ Or generate a raw SVG string: `HanddrawnSVG.svg('arrow-r')` and inject/export it
 
 - `HanddrawnSVG.svg(id, {uid, vb, par})` → SVG markup string (seeded = reproducible)
 - `HanddrawnSVG.hydrate(root)` → render into all `[data-doodle]` elements. Optional `data-vb` / `data-par` attributes override viewBox / preserveAspectRatio (use `par="none"` + wide viewBox to stretch dividers/underlines)
-- `HanddrawnSVG.enableBoil()` → one-time setup; hover/touch makes lines re-render with shifting seeds (hand-drawn "boil" animation). Respects `prefers-reduced-motion`
-- `HanddrawnSVG.list()` → all 52 ids with Japanese names
+- `HanddrawnSVG.enableBoil()` → one-time setup; hover/touch re-renders lines with shifting seeds (hand-drawn "boil" animation). Respects `prefers-reduced-motion`
+- `HanddrawnSVG.list()` → all 52 ids
 - `HanddrawnSVG.opts({rough, width, warp, pressure, color, anim})` → change global style. Defaults: rough 1.5, width 3.4, warp 7.5, pressure 100 — keep roughness LOW (1–2); pressure does the real hand-drawn work (tapered stroke ribbons)
 
 ## Doodle ids (52)
@@ -42,8 +44,8 @@ Or generate a raw SVG string: `HanddrawnSVG.svg('arrow-r')` and inject/export it
 
 ## Design guidance
 
-- Use doodles as an **annotation layer**, not decoration everywhere: circle key headings, arrow to important blocks, underline emphasis, margin notes. Sparse placement looks intentional; scattered looks messy.
-- Colors: `currentColor` inherits text color — control via CSS `color` on the host element. Classic combos: warm ink on cream paper, or monochrome+single red accent (Swiss style).
+- Use doodles as an **annotation layer**, not decoration everywhere: circle key headings, arrow to important blocks, underline emphasis, margin notes. Sparse placement looks intentional; scattered looks messy. See `catalog/swiss*.html` — strict Swiss grid underneath, sparse hand-drawn marking layer on top.
+- Colors: `currentColor` inherits text color — control via CSS `color` on the host element. Strongest combo: monochrome ink + single red accent (`#E30613`).
 - Custom doodles: define strokes as point arrays using the geometry helpers inside the engine (`pts_line, pts_arc, pts_qbez, pts_wave, pts_poly, pts_rr, pts_star, pts_heart` in a 200×120 viewBox coordinate space), add to `S` + `DOODLES`.
 - Closed shapes get uniform-width strokes; open strokes get pressure-tapered ribbon fills. Set `raw:true` on a stroke to keep polygon corners sharp (needed for lightning, cursors, megaphones).
 - Stretched full-width rules/underlines: `data-vb="0 0 200 40" data-par="none"` on the host.
