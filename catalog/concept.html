@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandDrawn SVG — 手書き素材エンジン — UIUXcatalogs</title>
+<style>
+:root{
+  --bg:#17140f; --surface:#221d15; --surface2:#2a241a;
+  --line:#3d3527; --ink:#ece4d3; --muted:#9c8f78; --accent:#e8b04b;
+  --paper:#f6f0e0; --paper-ink:#33291d;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif; line-height:1.6}
+a{color:var(--accent)}
+.nav{position:sticky; top:0; z-index:50; background:rgba(23,20,15,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.bar{max-width:1240px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:16px}
+.brand{font-weight:700; font-size:15px; white-space:nowrap; text-decoration:none; color:var(--ink)}
+.brand small{color:var(--muted); font-weight:400; font-size:11px; margin-left:8px}
+.navlinks{display:flex; gap:18px; margin-left:6px}
+.navlinks a{color:var(--muted); font-size:13px; text-decoration:none}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-block; font-size:13px; font-weight:700; padding:9px 18px; border-radius:99px; text-decoration:none; border:1px solid var(--accent); color:var(--accent); white-space:nowrap}
+.btn.primary{background:var(--accent); color:#241a08}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line); color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+.hero{max-width:1240px; margin:0 auto; padding:56px 20px 26px}
+.herogrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:40px; align-items:center}
+@media(max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:12px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:12px}
+.hero h1{font-size:clamp(32px,4.6vw,50px); line-height:1.28; margin:0 0 16px}
+.sub{color:var(--muted); font-size:15px; max-width:500px; margin:0 0 26px}
+.cta-row{display:flex; gap:12px; flex-wrap:wrap}
+.heronote{margin-top:14px; font-size:11.5px; color:var(--muted)}
+.heroart .paper{background:var(--paper); border-radius:16px; padding:14px; color:var(--paper-ink); box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.06); position:relative}
+.heroart .paper::before{content:""; position:absolute; inset:0; border-radius:16px; pointer-events:none; background-image:radial-gradient(rgba(51,41,29,.05) 1px, transparent 1px); background-size:18px 18px}
+.heroart .paper svg.art{display:block; width:100%; height:auto; position:relative}
+.artcap{font-size:11px; color:var(--muted); text-align:center; margin-top:8px}
+.stats{display:flex; max-width:1240px; margin:8px auto 0; padding:0 20px}
+.stat{flex:1; border-top:1px solid var(--line); padding:16px 4px; text-align:center}
+.stat b{display:block; font-size:24px; color:var(--accent)}
+.stat span{font-size:11.5px; color:var(--muted)}
+section{max-width:1240px; margin:0 auto; padding:44px 20px 6px}
+.sec{font-size:22px; margin:0 0 6px}
+.secsub{color:var(--muted); font-size:13px; margin:0 0 18px; max-width:640px}
+.fgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+.fcard{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px}
+.fcard .ic{height:88px; display:flex; align-items:center; justify-content:center; color:#e9c87f}
+.fcard .ic svg{width:130px; height:auto}
+.fcard h3{font-size:14px; margin:8px 0 4px}
+.fcard p{font-size:12px; color:var(--muted); margin:0}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; min-width:0}
+.step .n{font-size:11px; color:var(--accent); font-weight:700; letter-spacing:.1em}
+.step h3{font-size:15px; margin:6px 0 4px}
+.step p{font-size:12.5px; color:var(--muted); margin:0}
+.ctaband{max-width:1240px; margin:40px auto 0; padding:56px 20px; text-align:center}
+.ctaband h2{font-size:26px; margin:0 0 8px}
+.ctaband p{color:var(--muted); font-size:14px; margin:0 0 22px}
+.assetrow{display:flex; gap:10px; overflow-x:auto; padding:10px 2px 14px; scrollbar-width:thin}
+.asset{flex:0 0 100px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 6px 6px; text-align:center}
+.asset svg{width:100%; height:auto; display:block}
+.asset .an{display:block; font-size:9.5px; color:var(--muted); margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media(hover:hover){
+  .asset .an{opacity:0; transition:opacity .15s}
+  .asset:hover .an{opacity:1}
+}
+@media(max-width:640px){
+  .navlinks{display:none}
+  .nav .btn{padding:7px 12px; font-size:12px}
+  .brand small{display:none}
+}
+main{max-width:1240px; margin:0 auto; padding:18px 20px 60px}
+.stage{display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:18px; align-items:start}
+.stage>*{min-width:0}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.artboard{
+  background:var(--paper); border-radius:14px; padding:18px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.06);
+  color:var(--paper-ink); position:relative;
+}
+.artboard::before{content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
+  background-image:radial-gradient(rgba(51,41,29,.05) 1px, transparent 1px); background-size:18px 18px}
+.artboard svg.art{display:block; width:100%; height:auto}
+.piece{display:none}
+.piece.on{display:block; animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.da{cursor:default}
+.da:hover{filter:drop-shadow(0 0 3px rgba(232,176,75,.35))}
+.piece-tag{position:absolute; top:12px; left:14px; font-size:10.5px; letter-spacing:.12em; color:rgba(51,41,29,.45); font-weight:700}
+.hint{position:absolute; top:12px; right:14px; font-size:10.5px; color:rgba(51,41,29,.45); font-weight:700; letter-spacing:.04em}
+.pieces{display:flex; gap:4px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+.pieces::-webkit-scrollbar{display:none}
+.pieces button{border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; padding:5px 12px; border-radius:99px; cursor:pointer; white-space:nowrap}
+.pieces button.on{background:var(--accent); border-color:var(--accent); color:#241a08; font-weight:700}
+.lede{color:var(--muted); font-size:13px; margin:0 0 14px; max-width:660px}
+.export{display:flex; gap:8px; margin-top:6px}
+.export button{flex:1; font-size:11.5px; padding:7px 10px; border-radius:8px; border:1px solid var(--accent); background:rgba(232,176,75,.12); color:var(--accent); cursor:pointer; font-weight:600}
+.export button:hover{background:var(--accent); color:#241a08}
+.meta{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px}
+.meta h2{font-size:20px; margin:0 0 4px}
+.meta .no{font-size:11px; color:var(--accent); letter-spacing:.1em; font-weight:700}
+.meta .desc{font-size:13px; color:var(--muted); margin:8px 0 14px}
+.meta h4{font-size:11px; color:var(--muted); letter-spacing:.1em; margin:16px 0 7px; font-weight:700}
+.chips{display:flex; flex-wrap:wrap; gap:5px}
+.chip{font-size:10.5px; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); background:var(--surface2)}
+.ctl{margin-bottom:10px}
+.ctl label{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px}
+.ctl label output{color:var(--ink); font-weight:600; font-family:ui-monospace,monospace}
+.ctl input[type=range]{width:100%; accent-color:var(--accent)}
+.swatches{display:flex; gap:7px; flex-wrap:wrap}
+.sw{width:24px; height:24px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0}
+.sw.on{border-color:var(--accent); transform:scale(1.12)}
+.sw-note{font-size:10.5px; color:var(--muted); margin-top:6px}
+.film{display:flex; gap:10px; margin-top:16px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin}
+.thumb{flex:0 0 205px; cursor:pointer; border:2px solid var(--line); border-radius:10px; overflow:hidden; background:var(--paper); transition:border-color .15s}
+.thumb:hover{border-color:var(--accent)}
+.thumb.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.thumb svg{display:block; width:100%; height:auto}
+.thumb .tt{font-size:10px; color:var(--muted); padding:4px 8px; background:var(--surface); text-align:center}
+footer{max-width:1240px; margin:0 auto; padding:0 20px 40px; font-size:11.5px; color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="bar">
+    <a class="brand" href="concept.html">HandDrawn SVG<small>手書き素材エンジン</small></a>
+    <div class="navlinks"><a href="#features">機能</a><a href="#assets">収録素材</a><a href="#works">作品例</a><a href="#how">使い方</a></div>
+    <span style="flex:1"></span>
+    <a class="btn primary" href="index.html">素材カタログ →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="herogrid">
+    <div class="herocopy">
+      <div class="eyebrow">ジェネレーティブSVG素材エンジン</div>
+      <h1>手書きの温度を、<br>SVGで。</h1>
+      <p class="sub">手書き風の線をプログラムで揺らして生成する素材集。ラフさ・太さ・色をスライダーで一括調整して、そのままSVG/PNGで保存できます。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="index.html">素材カタログを開く →</a>
+        <a class="btn ghost" href="#works">作品例を見る</a>
+      </div>
+      <div class="heronote">完全無料 · 要素に触れると線が「沸騰」します · オフライン完結 · 透過PNG対応</div>
+    </div>
+    <div class="heroart"><div class="paper" id="heroart"></div><div class="artcap">生成例 — KEY VISUAL(実際にこのページのエンジンで生成)</div></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>52</b><span>手書き素材</span></div>
+  <div class="stat"><b>¥0</b><span>完全無料</span></div>
+  <div class="stat"><b>100%</b><span>オフライン</span></div>
+  <div class="stat"><b>CC0</b><span>相当・商用可</span></div>
+</div>
+
+<section id="features">
+  <h2 class="sec">できること</h2>
+  <p class="secsub">カタログ(index.html)のエンジンをそのまま使ったサービスページ — このページ自体がデモです。</p>
+  <div class="fgrid" id="fgrid"></div>
+</section>
+
+<section id="assets">
+  <h2 class="sec">収録素材 — 全52点</h2>
+  <p class="secsub">注釈・イラスト・文字表現。各素材に触れると線が沸騰します(名前はホバーで表示)。全点はカタログで個別にSVGコピー/PNG保存できます。</p>
+  <div class="assetrow" id="assetrow"></div>
+  <a class="btn ghost" href="index.html" style="margin-top:4px">全52点をカタログで見る →</a>
+</section>
+
+<section id="works">
+  <h2 class="sec">作品例 — 4つの構成</h2>
+  <p class="secsub">同じ素材セットを用途別に組み合わせたコンセプトアート。スライダーで全作品の手書き具合を一括調整、要素に触れると線が沸騰します。</p>
+  <div class="pieces" id="pieces"></div>
+  <div class="stage" style="margin-top:14px">
+    <div>
+      <div class="artboard" id="artboard"></div>
+      <div class="film" id="film"></div>
+    </div>
+    <aside class="meta" id="meta"></aside>
+  </div>
+</section>
+
+<section id="how">
+  <h2 class="sec">使い方</h2>
+  <div class="steps">
+    <div class="step"><div class="n">STEP 01</div><h3>素材を選ぶ</h3><p>カタログから用途に合うドードルを探す。注釈・イラスト・文字表現の52点。</p></div>
+    <div class="step"><div class="n">STEP 02</div><h3>トーンを調整</h3><p>ラフさ・線の太さ・筆圧・色をスライダーで一括変更。全素材がまとめて描き直される。</p></div>
+    <div class="step"><div class="n">STEP 03</div><h3>コピーor保存</h3><p>SVGマークアップをコピーするか、透過PNG(高解像度)で保存して資料やWebにそのまま使う。</p></div>
+  </div>
+</section>
+
+<section class="ctaband">
+  <h2>さっそく素材を探す</h2>
+  <p>52点の手書きSVG素材 — 完全無料・すべてこのページと同じジェネレーティブエンジンで生成されています。</p>
+  <a class="btn primary" href="index.html">素材カタログを開く →</a>
+</section>
+
+<footer>
+  全作品は <a href="index.html">handdrawn-svg-catalog</a> のジェネレーティブエンジンで生成 — 素材はブラウザ上でJSがその場で描画します(外部送信なし)。文字はOS標準フォントを手書き風に歪ませて描画。要素にマウスオーバー/タップで線が「沸騰」する — この演出は表示上のもので、書き出すSVG/PNGには含まれません(静的マークアップ)。<br>
+  ライセンス: <b>完全無料・CC0相当(権利放棄)</b> — 商用利用・改変・再配布OK、クレジット不要。運営: 個人の実験的カタログプロジェクト。
+</footer>
+<script>
+/* ================= ジオメトリ・乱数(カタログと同一エンジン) ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const V=(x,y)=>({x,y});
+function pts_line(x1,y1,x2,y2,n=10){const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push({x:x1+(x2-x1)*t,y:y1+(y2-y1)*t})}return p}
+function pts_arc(cx,cy,r,a0,a1,n=28){const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)})}return p}
+function pts_qbez(p0,pc,p1,n=18){const p=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;p.push({x:u*u*p0.x+2*u*t*pc.x+t*t*p1.x,y:u*u*p0.y+2*u*t*pc.y+t*t*p1.y})}return p}
+function pts_poly(pts){return pts.map(p=>V(p[0],p[1]))}
+function pts_wave(x0,x1,y,amp,freq,n=44){const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push({x:x0+(x1-x0)*t,y:y+amp*Math.sin(t*Math.PI*2*freq)})}return p}
+function pts_rr(x,y,w,h,r,n=6){const pts=[];const corner=(cx,cy,a0,a1)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)})}};
+  corner(x+w-r,y+r,-Math.PI/2,0);corner(x+w-r,y+h-r,0,Math.PI/2);corner(x+r,y+h-r,Math.PI/2,Math.PI);corner(x+r,y+r,Math.PI,Math.PI*1.5);return pts}
+function pts_star(cx,cy,r1,r2,n=5,rot=-Math.PI/2){const p=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1;const a=rot+i*Math.PI/n;p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)})}return p}
+function pts_heart(cx,cy,s,n=44){const p=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI*2;const hx=16*Math.pow(Math.sin(t),3);const hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);p.push({x:cx+hx*s/17,y:cy-hy*s/17+4})}return p}
+function pts_spiral(cx,cy,r0,r1,turns,n=64){const p=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI*2*turns;const r=r0+(r1-r0)*(t/(Math.PI*2*turns));p.push({x:cx+r*Math.cos(t+0.7),y:cy+r*Math.sin(t+0.7)})}return p}
+function pts_cloud(cx,cy,s,n=44){const p=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;const bump=1+0.14*Math.sin(a*7+1.2)+0.09*Math.sin(a*3+0.5);p.push({x:cx+s*1.55*bump*Math.cos(a)*1.12,y:cy+s*bump*Math.sin(a)*0.78-(a>Math.PI&&a<Math.PI*2?4:0)})}return p}
+
+/* ================= 素材データ(カタログのS定義をそのまま移植) ================= */
+const DOODLES = [
+{id:'arrow-r',n:'右カーブ矢印'},{id:'arrow-bent',n:'曲がり矢印'},{id:'arrow-dbl',n:'双方向矢印'},
+{id:'uline-wave',n:'波線下線'},{id:'uline-dbl',n:'二重下線'},{id:'circle-loop',n:'丸囲み'},{id:'box-loop',n:'四角囲み'},
+{id:'check',n:'チェック'},{id:'cross',n:'バツ'},{id:'star',n:'星印'},{id:'highlight',n:'マーカー帯'},{id:'sticky',n:'付箋'},
+{id:'double-circle',n:'二重丸囲み'},{id:'divider',n:'波区切り'},{id:'elbow',n:'L字矢印'},{id:'arrow-straight',n:'直線矢印'},{id:'checkbox',n:'チェックボックス'},
+{id:'bubble',n:'吹き出し'},{id:'thought',n:'思考吹き出し'},{id:'ribbon',n:'リボン'},{id:'lightning',n:'稲妻'},{id:'spiral',n:'渦巻き'},
+{id:'cloud',n:'雲'},{id:'sun',n:'太陽'},{id:'flower',n:'花'},{id:'heart',n:'ハート'},{id:'sparkle',n:'きらめき星'},
+{id:'cursor',n:'マウスカーソル'},{id:'moon',n:'三日月'},
+{id:'t-whatif',n:'What if?'},{id:'t-note',n:'Note'},{id:'t-memo',n:'Memo'},{id:'t-idea',n:'Idea!'},{id:'t-ok',n:'OK!'},
+{id:'t-memo-jp',n:'メモ'},{id:'t-idea-jp',n:'アイデア'},{id:'t-chui',n:'注意'},{id:'t-nani',n:'何?'},{id:'t-exclaim',n:'!'},
+{id:'strike',n:'打ち消し線'},{id:'dots',n:'三点リーダ'},{id:'arrow-up',n:'上矢印'},{id:'uline-straight',n:'直線下線'},
+{id:'lightbulb',n:'電球'},{id:'coffee',n:'コーヒーカップ'},{id:'pencil',n:'鉛筆'},{id:'megaphone',n:'メガホン'},{id:'umbrella',n:'傘'},
+{id:'t-thanks',n:'ありがとう'},{id:'t-sugoi',n:'すごい!'},{id:'t-naruhodo',n:'なるほど'},{id:'t-hai',n:'はい'},
+/* コンセプトアート用の追加ストローク */
+{id:'ui-frame',n:'画面フレーム'},{id:'ui-lines',n:'行テキスト'},{id:'n-a',n:'注釈A案'},{id:'n-land',n:'注釈・風景'},{id:'n-board',n:'注釈・ボード'},{id:'n-ui',n:'注釈・UI'},
+{id:'n-halo',n:'ハローリング'},{id:'land-hills',n:'丘・地面'},{id:'n-dash',n:'画面タイトル'}
+];
+const S = {};
+S['arrow-r'] = [
+  {pts:pts_qbez(V(32,84),V(92,90),V(138,60))},
+  {pts:pts_line(138,60,166,46)},
+  {pts:pts_line(138,60,158,80)}
+];
+S['arrow-bent'] = [
+  {pts:[...pts_line(36,96,36,58,8).slice(0,-1),...pts_qbez(V(36,58),V(58,38),V(96,40),16)]},
+  {pts:pts_line(96,40,118,34)},
+  {pts:pts_line(96,40,106,60)}
+];
+S['arrow-dbl'] = [
+  {pts:pts_qbez(V(30,42),V(100,36),V(170,42))},
+  {pts:pts_line(170,42,148,33)},{pts:pts_line(170,42,150,51)},
+  {pts:pts_qbez(V(170,78),V(100,84),V(30,78))},
+  {pts:pts_line(30,78,52,69)},{pts:pts_line(30,78,50,87)}
+];
+S['uline-wave'] = [{pts:pts_wave(28,172,96,7,2.5)}];
+S['uline-dbl'] = [{pts:pts_wave(28,172,90,6,2.2)},{pts:pts_wave(28,172,104,6,2.2)}];
+S['circle-loop'] = [{pts:pts_arc(100,62,42,-0.7,4.6,30),closed:true}];
+S['box-loop'] = [{pts:[
+  ...pts_line(32,36,168,39,12).slice(0,-1),
+  ...pts_line(168,39,166,84,10).slice(0,-1),
+  ...pts_line(166,84,34,81,12).slice(0,-1),
+  ...pts_line(34,81,32,36,10)
+],closed:true}];
+S['check'] = [{pts:[V(34,66),V(72,96),V(166,30)]}];
+S['cross'] = [{pts:pts_line(42,42,158,82)},{pts:pts_line(158,42,42,82)}];
+S['star'] = [{pts:pts_star(100,62,40,17,5),closed:true,raw:true,fill:'rgba(240,190,70,0.30)'}];
+S['highlight'] = [{pts:pts_rr(42,44,116,36,8),closed:true,w:2.6,rot:-2.5,fill:'rgba(245,190,60,0.38)'}];
+S['double-circle'] = [
+  {pts:pts_arc(100,62,40,-0.7,4.6,30),closed:true},
+  {pts:pts_arc(100,62,32,-0.7,4.6,30),closed:true}
+];
+S['divider'] = [
+  {pts:pts_wave(30,170,60,9,3,50)},
+  {pts:pts_line(30,60,20,50)},{pts:pts_line(170,60,180,50)}
+];
+S['elbow'] = [
+  {pts:[...pts_line(36,48,104,48,12).slice(0,-1),...pts_line(104,48,104,92,12)]},
+  {pts:pts_line(104,92,90,84)},{pts:pts_line(104,92,118,84)}
+];
+S['arrow-straight'] = [
+  {pts:pts_line(34,62,136,62,14)},
+  {pts:pts_line(136,62,162,50,8)},{pts:pts_line(136,62,162,74,8)}
+];
+S['checkbox'] = [
+  {pts:pts_rr(56,44,54,54,9,6),closed:true},
+  {pts:[V(68,72),V(80,86),V(100,60)]}
+];
+S['sticky'] = [
+  {pts:[
+    ...pts_line(58,42,58,98,10).slice(0,-1),
+    ...pts_line(58,98,142,98,12).slice(0,-1),
+    ...pts_line(142,98,142,42,10).slice(0,-1),
+    ...pts_line(142,42,58,42,12)
+  ],closed:true},
+  {pts:pts_line(142,42,124,42)},{pts:pts_line(124,42,142,60)},
+  {pts:pts_wave(74,126,74,4,2.5,30)}
+];
+S['bubble'] = [
+  {pts:pts_rr(52,36,96,54,14,8),closed:true},
+  {pts:pts_line(84,90,74,106)},{pts:pts_line(84,90,98,102)}
+];
+S['thought'] = [
+  {pts:pts_cloud(104,58,30),closed:true},
+  {pts:pts_arc(66,92,7,0,Math.PI*2,12),closed:true},
+  {pts:pts_arc(50,104,4.5,0,Math.PI*2,10),closed:true}
+];
+S['ribbon'] = [
+  {pts:pts_poly([[34,56],[166,56],[166,80],[100,102],[34,80]]),closed:true,raw:true},
+  {pts:pts_line(34,80,100,102)},{pts:pts_line(166,80,100,102)}
+];
+S['lightning'] = [{pts:pts_poly([[106,24],[72,66],[94,66],[82,98],[122,54],[98,54]]),closed:true,raw:true,fill:'rgba(240,170,60,0.26)'}];
+S['spiral'] = [{pts:pts_spiral(100,62,5,42,2.3)}];
+S['cloud'] = [{pts:pts_cloud(100,64,32),closed:true}];
+S['sun'] = [
+  {pts:pts_arc(100,62,30,-0.6,5.8,24)},
+  ...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return{pts:pts_line(100+Math.cos(a)*40,62+Math.sin(a)*40,100+Math.cos(a)*52,62+Math.sin(a)*52,6)}})
+];
+S['flower'] = [
+  ...[0,1,2,3,4].map(i=>{const a=i*Math.PI*2/5-Math.PI/2;return{pts:pts_arc(100+Math.cos(a)*20,62+Math.sin(a)*20,13,a+0.6,a+Math.PI*2+0.6,16),closed:true}}),
+  {pts:pts_arc(100,62,9,0,Math.PI*2,16),closed:true}
+];
+S['heart'] = [{pts:pts_heart(100,64,30),closed:true,fill:'rgba(214,96,110,0.26)'}];
+S['sparkle'] = [{pts:pts_poly([[100,30],[124,66],[158,84],[124,102],[100,118],[76,102],[42,84],[76,66]]),closed:true,raw:true,fill:'rgba(240,200,90,0.24)'}];
+S['cursor'] = [{pts:pts_poly([[58,28],[58,92],[76,74],[90,102],[102,96],[88,70],[112,70]]),closed:true,raw:true}];
+S['moon'] = [
+  {pts:pts_arc(102,60,38,0.7,5.6,30)},
+  {pts:pts_arc(116,60,30,5.4,1.1,26)}
+];
+/* 文字デコレーション */
+S['t-whatif'] = [{pts:pts_wave(48,152,86,6,2.4,36)}];
+S['t-note'] = [
+  {pts:pts_qbez(V(120,96),V(96,78),V(78,62))},
+  {pts:pts_line(78,62,96,56)},{pts:pts_line(78,62,84,80)}
+];
+S['t-memo'] = [{pts:pts_rr(46,36,108,56,10,8),closed:true}];
+S['t-idea'] = [
+  {pts:pts_star(156,34,14,6,5),closed:true},
+  {pts:pts_wave(52,148,88,5,2.4,34)}
+];
+S['t-ok'] = [{pts:[V(38,72),V(70,98),V(162,36)]}];
+S['t-memo-jp'] = [
+  {pts:pts_rr(58,40,84,44,6,6),closed:true},
+  {pts:pts_wave(56,144,94,5,2.4,32)}
+];
+S['t-idea-jp'] = [
+  {pts:pts_star(158,36,13,5.5,5),closed:true},
+  {pts:pts_qbez(V(150,92),V(120,84),V(96,72))},
+  {pts:pts_line(96,72,84,68)},{pts:pts_line(96,72,92,84)}
+];
+S['t-chui'] = [
+  {pts:pts_poly([[100,32],[142,96],[58,96]]),closed:true,raw:true},
+  {pts:pts_line(100,56,100,76)},{pts:pts_arc(100,84,3,0,Math.PI*2,8),closed:true}
+];
+S['t-nani'] = [
+  {pts:pts_rr(46,36,108,56,16,8),closed:true},
+  {pts:pts_line(140,92,128,106)},{pts:pts_line(140,92,152,102)}
+];
+S['strike'] = [{pts:pts_line(34,70,166,52,22)}];
+S['dots'] = [0,1,2].map(i=>({pts:pts_arc(70+i*30,62,4,0,Math.PI*2,8),closed:true,fill:'currentColor'}));
+S['arrow-up'] = [{pts:pts_line(100,96,100,32,10)},{pts:pts_line(100,32,80,52,5)},{pts:pts_line(100,32,120,52,5)}];
+S['uline-straight'] = [{pts:pts_line(28,96,172,96,20)}];
+S['lightbulb'] = [
+  {pts:pts_arc(100,54,26,0,Math.PI*2,30),closed:true,fill:'rgba(245,200,70,0.28)'},
+  {pts:pts_line(86,76,86,84,4)},
+  {pts:pts_line(114,76,114,84,4)},
+  {pts:pts_rr(84,84,32,13,3,4),closed:true},
+  {pts:pts_line(92,102,108,102,4)},
+  ...[-2.6,-2.1,-1.57,-1.05,-0.5].map(a=>({pts:pts_line(100+Math.cos(a)*34,54+Math.sin(a)*34,100+Math.cos(a)*42,54+Math.sin(a)*42,5)}))
+];
+S['coffee'] = [
+  {pts:pts_rr(64,56,60,44,6,6),closed:true},
+  {pts:pts_arc(128,78,13,-1.1,1.1,12)},
+  {pts:pts_qbez(V(84,44),V(90,34),V(84,26),12)},
+  {pts:pts_qbez(V(104,44),V(98,34),V(106,26),12)},
+  {pts:pts_line(56,108,140,108,12)}
+];
+S['pencil'] = [
+  {pts:pts_poly([[56,108],[112,52],[124,64],[68,120]]),closed:true,raw:true,fill:'rgba(240,200,90,0.18)'},
+  {pts:pts_poly([[56,108],[46,126],[68,120]]),closed:true,raw:true,fill:'rgba(51,41,29,0.25)'},
+  {pts:pts_poly([[112,52],[118,44],[130,56],[124,64]]),closed:true,raw:true},
+  {pts:pts_line(116,48,126,60,4)}
+];
+S['megaphone'] = [
+  {pts:pts_poly([[58,72],[100,50],[100,98],[58,80]]),closed:true,raw:true,fill:'rgba(200,80,70,0.16)'},
+  {pts:pts_line(100,50,100,98,10)},
+  {pts:pts_poly([[70,86],[84,92],[84,106],[70,100]]),closed:true,raw:true},
+  {pts:pts_arc(114,72,12,-0.7,0.7,10)},
+  {pts:pts_arc(116,72,20,-0.6,0.6,12)}
+];
+S['umbrella'] = [
+  {pts:pts_arc(100,88,46,Math.PI,Math.PI*2,26)},
+  {pts:pts_wave(54,146,88,5,3,26)},
+  {pts:pts_line(100,88,100,110,6)},
+  {pts:pts_arc(104,110,8,-0.1,Math.PI,10)}
+];
+S['t-thanks'] = [{pts:pts_wave(46,154,88,5,2.4,32)},{pts:pts_heart(170,26,8,12),closed:true}];
+S['t-sugoi'] = [{pts:pts_wave(46,154,88,5,2.4,32)},{pts:pts_star(170,26,10,4,5)}];
+S['t-naruhodo'] = [{pts:pts_wave(46,154,88,5,2.4,32)},{pts:pts_arc(170,26,9,0,Math.PI*2,12),closed:true}];
+S['t-hai'] = [{pts:pts_wave(46,154,92,5,2.2,32)},{pts:pts_line(150,30,158,38,4)},{pts:pts_line(158,38,176,18,6)}];
+S['t-exclaim'] = [{pts:pts_wave(58,140,98,5,2.2,30)}];
+/* ==== コンセプトアート追加分 ==== */
+S['ui-frame'] = [
+  {pts:pts_rr(28,28,144,66,8,7),closed:true},
+  {pts:pts_line(28,46,172,46,12)},
+  {pts:pts_arc(40,37,4,0,Math.PI*2,10),closed:true},
+  {pts:pts_arc(54,37,4,0,Math.PI*2,10),closed:true},
+  {pts:pts_arc(68,37,4,0,Math.PI*2,10),closed:true},
+  {pts:pts_line(82,37,150,37,8)}
+];
+S['ui-lines'] = [
+  {pts:pts_wave(40,112,62,3,1.6,26)},
+  {pts:pts_wave(40,112,76,3,1.6,26)},
+  {pts:pts_wave(40,112,90,3,1.6,26)}
+];
+S['n-a'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
+S['n-land'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
+S['n-board'] = [{pts:pts_wave(40,160,92,4,2.5,32)}];
+S['n-ui'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
+S['n-halo'] = [{pts:pts_arc(100,60,80,0,Math.PI*2,44),closed:true,o:0.3,w:1.5}];
+/* 風景用: 下端25%に収まる丘シルエット2層+地面波線 */
+S['land-hills'] = [
+  {pts:pts_poly([[3,120],[3,102],[40,93],[90,103],[150,91],[197,103],[197,120]]),closed:true,raw:true,fill:'rgba(120,150,85,0.20)'},
+  {pts:pts_poly([[3,120],[3,110],[55,100],[110,111],[160,101],[197,112],[197,120]]),closed:true,raw:true,fill:'rgba(96,134,72,0.24)'},
+  {pts:pts_wave(6,194,116,2.5,4,40),o:0.5}
+];
+S['n-dash'] = [{pts:pts_wave(50,150,88,4,2.5,30)}];
+/* 文字データをDOODLESに付与 */
+const TEXTS = {
+ 't-whatif':{t:'What if?',x:100,y:62,size:36,rot:-3},
+ 't-note':{t:'Note',x:62,y:56,size:32,rot:-4},
+ 't-memo':{t:'Memo',x:100,y:64,size:34,rot:2},
+ 't-idea':{t:'Idea!',x:100,y:62,size:34,rot:-2},
+ 't-ok':{t:'OK!',x:100,y:60,size:38,rot:2},
+ 't-memo-jp':{t:'メモ',x:100,y:64,size:38,rot:-2},
+ 't-idea-jp':{t:'アイデア',x:100,y:64,size:32,rot:2},
+ 't-chui':{t:'注意',x:100,y:64,size:36,rot:-2},
+ 't-nani':{t:'何?',x:100,y:64,size:38,rot:3},
+ 't-exclaim':{t:'!',x:100,y:68,size:58,rot:-3},
+ 't-thanks':{t:'ありがとう',x:100,y:62,size:28,rot:-2},
+ 't-sugoi':{t:'すごい!',x:100,y:62,size:32,rot:2},
+ 't-naruhodo':{t:'なるほど',x:100,y:62,size:30,rot:-2},
+ 't-hai':{t:'はい',x:100,y:62,size:40,rot:-3},
+ 'n-a':{t:'A案・検討中',x:100,y:60,size:30,rot:-3},
+ 'n-land':{t:'ムード検証',x:100,y:60,size:30,rot:2},
+ 'n-board':{t:'みんなのアイデア',x:100,y:60,size:30,rot:-2},
+ 'n-ui':{t:'UI構成ラフ',x:100,y:60,size:30,rot:-3},
+ 'n-dash':{t:'ダッシュボード',x:100,y:56,size:26,rot:-2}
+};
+DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37;if(TEXTS[d.id])d.text=TEXTS[d.id]});
+const DMAP={};DOODLES.forEach(d=>DMAP[d.id]=d);
+
+/* ================= レンダラー(カタログ準拠+uidでフィルタID一意化) ================= */
+const FONT = "'Hiragino Maru Gothic ProN','Hiragino Maru Gothic','Hiragino Sans','Yu Gothic',sans-serif";
+const OPTS = {rough:1.5, width:3.4, color:'auto', double:false, warp:7.5, pressure:100};
+const PALETTE = [
+  {k:'auto',label:'自動(テーマ連動)',v:'currentColor'},
+  {k:'ink',label:'ブラック',v:'#33291d'},
+  {k:'blue',label:'ブルー',v:'#2f5fb3'},
+  {k:'red',label:'レッド',v:'#c0392b'},
+  {k:'green',label:'グリーン',v:'#1e7a4f'},
+  {k:'purple',label:'パープル',v:'#7b4bb0'},
+  {k:'orange',label:'オレンジ',v:'#d97b29'}
+];
+function jitterPts(pts,j,rng){return pts.map(p=>({x:p.x+(rng()*2-1)*j,y:p.y+(rng()*2-1)*j}))}
+function smoothD(pts){
+  if(pts.length<3) return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
+  let d=`M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for(let i=1;i<pts.length-1;i++){
+    const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;
+    d+=` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+  }
+  const l=pts[pts.length-1];d+=` L ${l.x.toFixed(1)} ${l.y.toFixed(1)}`;return d;
+}
+function rawD(pts){
+  if(pts.length<2) return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
+  return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
+}
+function smoothPts(pts, per=5){
+  if(pts.length<3) return pts.slice();
+  const out=[pts[0]];
+  const quad=(p0,c,p1)=>{for(let i=1;i<=per;i++){const t=i/per,u=1-t;out.push({x:u*u*p0.x+2*u*t*c.x+t*t*p1.x,y:u*u*p0.y+2*u*t*c.y+t*t*p1.y})}};
+  let cur=pts[0];
+  for(let i=1;i<pts.length-1;i++){
+    const mid={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};
+    quad(cur,pts[i],mid);cur=mid;
+  }
+  const last=pts[pts.length-1];
+  for(let i=1;i<=per;i++){const t=i/per;out.push({x:cur.x+(last.x-cur.x)*t,y:cur.y+(last.y-cur.y)*t})}
+  return out;
+}
+function pathLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);return L}
+function ribbonD(pts, wBase, taper, rng, phase){
+  const n=pts.length; if(n<2)return'';
+  const cum=[0];
+  for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
+  const total=cum[n-1]||1, L=[],R=[];
+  for(let i=0;i<n;i++){
+    const t=cum[i]/total;
+    const prof=(1-taper)+taper*Math.pow(Math.sin(Math.PI*t),0.75);
+    const wob=1+0.16*Math.sin(t*Math.PI*2.5+phase);
+    const w=wBase*prof*wob*(0.82+rng()*0.36);
+    const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];
+    let tx=b.x-a.x,ty=b.y-a.y;const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
+    const nx=-ty,ny=tx,hw=w/2;
+    L.push({x:pts[i].x+nx*hw,y:pts[i].y+ny*hw});
+    R.push({x:pts[i].x-nx*hw,y:pts[i].y-ny*hw});
+  }
+  let d=`M ${L[0].x.toFixed(1)} ${L[0].y.toFixed(1)}`;
+  for(let i=1;i<n;i++)d+=` L ${L[i].x.toFixed(1)} ${L[i].y.toFixed(1)}`;
+  for(let i=n-1;i>=0;i--)d+=` L ${R[i].x.toFixed(1)} ${R[i].y.toFixed(1)}`;
+  return d+' Z';
+}
+function jitterText(t, seed){
+  const rng=mulberry32((seed^0x9e3779b9)>>>0);
+  return [...t.t].map(ch=>{
+    const rot=(rng()*2-1)*3.6,dx=(rng()*2-1)*2.4,dy=(rng()*2-1)*2.6,fwt=rng()<0.28?600:700;
+    return `<tspan transform="rotate(${rot.toFixed(1)})" dx="${dx.toFixed(1)}" dy="${dy.toFixed(1)}" font-weight="${fwt}">${ch}</tspan>`;
+  }).join('');
+}
+function colorVal(){const p=PALETTE.find(p=>p.k===OPTS.color);return p?p.v:'currentColor'}
+
+function renderInner(d, seed, uid){
+  const rng = mulberry32(seed);
+  const j = OPTS.rough*0.6;
+  const col = colorVal();
+  let inner='', defs='';
+  if(d.text){
+    const t=d.text;
+    const warpScale=(OPTS.warp*1.4).toFixed(1);
+    defs+=`<filter id="warp-${uid}" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="${(seed%97)+3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${warpScale}"/></filter>`;
+    inner+=`<text x="${t.x}" y="${t.y}" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="${t.size}" fill="${col==='currentColor'?'currentColor':col}" filter="url(#warp-${uid})" transform="rotate(${t.rot||0} ${t.x} ${t.y})">${jitterText(t,seed)}</text>`;
+  }
+  for(const s of d.strokes){
+    let base = typeof s.pts==='function'?s.pts():s.pts;
+    if(s.rot){
+      const rad=s.rot*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
+      base=base.map(p=>{const dx=p.x-100,dy=p.y-60;return{x:100+dx*co-dy*si,y:60+dx*si+dy*co}});
+    }
+    if(s.closed) base = s.raw ? base.concat([base[0]]) : base.concat(base.slice(0,3));
+    const passes = OPTS.double?2:1;
+    const op = (OPTS.double?0.55:0.95)*(s.o||1);
+    for(let k=0;k<passes;k++){
+      let jp = jitterPts(base,j,rng);
+      if(!s.closed && !s.raw && jp.length>2){
+        const ext=1.5+rng()*3.5;
+        const dir=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{x:dx/l*ext,y:dy/l*ext}};
+        const f=dir(jp[0],jp[1]),l=dir(jp[jp.length-1],jp[jp.length-2]);
+        jp=[{x:jp[0].x-f.x,y:jp[0].y-f.y},...jp,{x:jp[jp.length-1].x+l.x,y:jp[jp.length-1].y+l.y}];
+      }
+      const wNum = OPTS.width*(s.w||1);
+      if(s.raw || s.closed){
+        if(s.fill){
+          const fj=jitterPts(base,j*0.5,rng);
+          inner+=`<path d="${s.raw?rawD(fj):smoothD(fj)}" fill="${s.fill}" opacity="${(op*0.9).toFixed(2)}"/>`;
+        }
+        const dd = s.raw ? rawD(jp) : smoothD(jp);
+        inner+=`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${wNum.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(2)}"/>`;
+      } else {
+        const taper = OPTS.pressure/100*0.9;
+        const dense = smoothPts(jp,5);
+        if(taper>0.02 && pathLen(dense)>28){
+          inner+=`<path d="${ribbonD(dense,wNum,taper,rng,rng()*6.28)}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
+        } else {
+          inner+=`<path d="${smoothD(jp)}" fill="none" stroke="${col}" stroke-width="${wNum.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(2)}"/>`;
+        }
+      }
+    }
+  }
+  return defs+inner;
+}
+
+/* ================= 作品データ ================= */
+/* items: {d:ドードルid, x,y:左上座標(800x500内), w:幅, rot:回転deg} */
+const PIECES = [
+{id:'p1', tag:'KEY VISUAL / A案', title:'「WHAT IF?」キービジュアル',
+ desc:'問いかけを画面中央に据え、吹き出し・稲妻・星で「日常に潜む非日常」を表現するポスター案。暖色ベース+差し色レッド想定。テキストは手書きフォント置換の検証用。',
+ items:[
+  {d:'n-halo',x:185,y:100,w:430},
+  {d:'t-whatif',x:200,y:128,w:400},
+  {d:'box-loop',x:150,y:105,w:500},
+  {d:'arrow-r',x:28,y:330,w:180,rot:-12},
+  {d:'star',x:612,y:48,w:130},
+  {d:'circle-loop',x:585,y:32,w:185},
+  {d:'lightning',x:70,y:60,w:115,rot:-8},
+  {d:'bubble',x:60,y:388,w:200,rot:180},
+  {d:'heart',x:632,y:382,w:135},
+  {d:'n-a',x:30,y:18,w:150},
+  {d:'elbow',x:180,y:34,w:110,rot:12}
+ ]},
+{id:'p2', tag:'APP UI / ラフ', title:'アプリ画面ラフ — 手書きUI検証',
+ desc:'音声ファーストwhat-ifツールの画面構成ラフ。ブラウザ風フレームの中にチェック・吹き出し・カーソルを配置し、「手書きパーツがUIに馴染むか」を検証するアートボード。',
+ items:[
+  {d:'ui-frame',x:120,y:70,w:560},
+  {d:'n-dash',x:330,y:118,w:150},
+  {d:'ui-lines',x:225,y:215,w:205},
+  {d:'checkbox',x:340,y:262,w:95},
+  {d:'bubble',x:385,y:235,w:175},
+  {d:'thought',x:445,y:185,w:150},
+  {d:'cursor',x:468,y:295,w:115},
+  {d:'t-idea',x:245,y:330,w:140},
+  {d:'n-ui',x:30,y:22,w:160},
+  {d:'elbow',x:185,y:45,w:115,rot:14}
+ ]},
+{id:'p3', tag:'MOOD / 風景', title:'「アイデアの風景」ムード画',
+ desc:'「アイデアが降ってくる」雰囲気のムード構図。丘のシルエットで地面を作り、太陽・雲・渦巻き・花の配置で視線誘導を検証。背景透かしや装飾テクスチャの検討用。',
+ items:[
+  {d:'land-hills',x:0,y:14,w:800},
+  {d:'sun',x:85,y:55,w:150},
+  {d:'cloud',x:555,y:45,w:215},
+  {d:'spiral',x:320,y:205,w:230},
+  {d:'flower',x:100,y:355,w:130},
+  {d:'heart',x:618,y:358,w:130},
+  {d:'sparkle',x:295,y:120,w:80},
+  {d:'sparkle',x:490,y:325,w:65,rot:15},
+  {d:'arrow-r',x:185,y:300,w:145,rot:-18},
+  {d:'n-land',x:390,y:22,w:150},
+  {d:'arrow-straight',x:415,y:110,w:150,rot:160}
+ ]},
+{id:'p4', tag:'IDEA BOARD', title:'「張り紙ボード」アイデア集約',
+ desc:'チームのアイデアを手書きで集約するボード画面のコンセプト。付箋・アイデア・問いかけ・チェックが混在する「みんなのアイデア」空間。',
+ items:[
+  {d:'n-board',x:35,y:25,w:180},
+  {d:'sticky',x:200,y:150,w:155,rot:-6},
+  {d:'sticky',x:345,y:115,w:140,rot:5},
+  {d:'sticky',x:455,y:170,w:150,rot:-3},
+  {d:'t-idea-jp',x:330,y:275,w:160},
+  {d:'check',x:545,y:255,w:105},
+  {d:'cross',x:600,y:140,w:90},
+  {d:'t-nani',x:170,y:315,w:190},
+  {d:'bubble',x:480,y:335,w:180},
+  {d:'star',x:645,y:295,w:85},
+  {d:'elbow',x:215,y:60,w:115,rot:18},
+  {d:'divider',x:275,y:388,w:250}
+ ]}
+];
+
+/* ================= ビルダー ================= */
+function itemSVG(it, pi, ii, pfx){
+  const d=DMAP[it.d]; if(!d)return '';
+  const h=it.w*0.6;
+  const uid=`${pfx||''}${PIECES[pi].id}-${ii}`;
+  const seed=d.seed+pi*101;
+  const inner=renderInner(d,seed,uid);
+  const cx=it.x+it.w/2, cy=it.y+h/2;
+  const rotAttr=it.rot?` transform="rotate(${it.rot} ${cx} ${cy})"`:'';
+  return `<g${rotAttr}><svg class="da" data-d="${it.d}" data-seed="${seed}" data-uid="${uid}" x="${it.x}" y="${it.y}" width="${it.w}" height="${h}" viewBox="0 0 200 120" overflow="visible">${inner}</svg></g>`;
+}
+function pieceSVG(pi, pfx){
+  const p=PIECES[pi];
+  const body=p.items.map((it,ii)=>itemSVG(it,pi,ii,pfx)).join('');
+  return `<svg class="art" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+}
+/* 単体ドードル(機能アイコン等) — viewBox 200x120 */
+function soloSVG(id, uid){
+  const d=DMAP[id]; if(!d)return '';
+  const seed=d.seed+913;
+  return `<svg class="da" data-d="${id}" data-seed="${seed}" data-uid="${uid}" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">${renderInner(d,seed,uid)}</svg>`;
+}
+/* LPパーツ: ヒーロービジュアル + 機能カード */
+function buildLP(){
+  const ha=document.getElementById('heroart');
+  if(ha)ha.innerHTML=pieceSVG(0,'hero-');
+  const feats=[
+    {ic:'spiral',t:'ジェネレーティブ39素材',d:'線の揺れ方を数値で制御してその場で生成。注釈・イラスト・文字表現の39点を収録。'},
+    {ic:'elbow',t:'トーンの一括調整',d:'ラフさ・線の太さ・文字の歪み・筆圧・色をスライダーで変更。全素材がまとめて描き直される。'},
+    {ic:'check',t:'SVG/PNG書き出し',d:'SVGマークアップをそのままコピー、または透過PNG(高解像度)で保存。資料・Webにそのまま使える。'},
+    {ic:'star',t:'ライセンスフリー',d:'全素材このエンジンのオリジナル生成物。CC0相当で商用利用・改変OK、クレジット不要。'}
+  ];
+  const fg=document.getElementById('fgrid');
+  if(fg)fg.innerHTML=feats.map((f,i)=>`<div class="fcard"><div class="ic">${soloSVG(f.ic,'f'+(i+1))}</div><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
+  const CONCEPT_ONLY=new Set(['ui-frame','ui-lines','n-a','n-land','n-board','n-ui','n-halo','land-hills','n-dash']);
+  const ar=document.getElementById('assetrow');
+  if(ar)ar.innerHTML=DOODLES.filter(d=>!CONCEPT_ONLY.has(d.id)).map(d=>`<div class="asset">${soloSVG(d.id,'a-'+d.id)}<span class="an">${d.n}</span></div>`).join('');
+}
+function buildAll(){
+  const ab=document.getElementById('artboard');
+  ab.innerHTML=PIECES.map((p,pi)=>`<div class="piece${pi===0?' on':''}" data-pi="${pi}"><span class="piece-tag">${p.tag}</span>${pieceSVG(pi)}</div>`).join('')+`<span class="hint">要素に触れると線が揺れます · タップも可</span>`;
+  const film=document.getElementById('film');
+  film.innerHTML=PIECES.map((p,pi)=>`<div class="thumb${pi===0?' on':''}" data-pi="${pi}"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">${p.items.map((it,ii)=>itemSVG(it,pi,ii)).join('')}</svg><div class="tt">${p.title}</div></div>`).join('');
+  document.getElementById('pieces').innerHTML=PIECES.map((p,pi)=>`<button data-pi="${pi}" class="${pi===0?'on':''}">${p.tag.split('/')[0].trim()}</button>`).join('');
+  buildMeta(0);
+}
+function buildMeta(pi){
+  const p=PIECES[pi];
+  const used=[...new Set(p.items.map(i=>i.d))].map(id=>DMAP[id].n);
+  document.getElementById('meta').innerHTML=`
+    <div class="no">CONCEPT ${pi+1} / ${PIECES.length}</div>
+    <h2>${p.title}</h2>
+    <p class="desc">${p.desc}</p>
+    <h4>使用素材(${used.length})</h4>
+    <div class="chips">${used.map(n=>`<span class="chip">${n}</span>`).join('')}</div>
+    <h4>手書き具合 — 全作品に一括適用</h4>
+    <div class="ctl"><label>ラフさ(揺れ 0–12) <output id="o-rough"></output></label><input type="range" id="s-rough" min="0" max="12" step="0.5" value="${OPTS.rough}"></div>
+    <div class="ctl"><label>線の太さ(1–7) <output id="o-width"></output></label><input type="range" id="s-width" min="1" max="7" step="0.2" value="${OPTS.width}"></div>
+    <div class="ctl"><label>文字の歪み(0–14) <output id="o-warp"></output></label><input type="range" id="s-warp" min="0" max="14" step="0.5" value="${OPTS.warp}"></div>
+    <div class="ctl"><label>筆圧・先細り(0–100%) <output id="o-press"></output></label><input type="range" id="s-press" min="0" max="100" step="5" value="${OPTS.pressure}"></div>
+    <h4>線の色</h4>
+    <div class="swatches" id="swatches"></div>
+    <div class="sw-note">左端の虹色=自動(アートボードの文字色に連動)</div>
+    <h4>書き出し</h4>
+    <div class="export"><button id="ex-svg">⧉ SVGコピー</button><button id="ex-png">⬇ PNG保存(1600×1000)</button></div>`;
+  paintSwatches();syncLabels();bindControls();bindExport(pi);
+}
+function paintSwatches(){
+  const box=document.getElementById('swatches');if(!box)return;
+  box.innerHTML='';
+  PALETTE.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='sw'+(OPTS.color===p.k?' on':'');
+    b.title=p.label;
+    if(p.k==='auto'){b.style.background='conic-gradient(#c0392b,#d97b29,#1e7a4f,#2f5fb3,#7b4bb0,#c0392b)';b.style.border='2px dashed var(--muted)'}
+    else b.style.background=p.v;
+    b.onclick=()=>{OPTS.color=p.k;paintSwatches();renderAll();};
+    box.appendChild(b);
+  });
+}
+function renderAll(){buildAll()}
+function syncLabels(){
+  const o=id=>document.getElementById(id);
+  if(o('o-rough'))o('o-rough').textContent=OPTS.rough;
+  if(o('o-width'))o('o-width').textContent=OPTS.width;
+  if(o('o-warp'))o('o-warp').textContent=OPTS.warp;
+  if(o('o-press'))o('o-press').textContent=OPTS.pressure+'%';
+}
+function bindControls(){
+  const bind=(id,key)=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{OPTS[key]=+el.value;syncLabels();renderAll()})};
+  bind('s-rough','rough');bind('s-width','width');bind('s-warp','warp');bind('s-press','pressure');
+}
+/* ================= 書き出し ================= */
+function bakedSVG(pi){
+  const svgEl=document.querySelector(`.piece[data-pi="${pi}"] svg.art`);
+  let str=new XMLSerializer().serializeToString(svgEl);
+  if(OPTS.color==='auto'){
+    const resolved=getComputedStyle(document.querySelector('.artboard')).color;
+    str=str.replace(/currentColor/g,resolved);
+  }
+  return str;
+}
+function bindExport(pi){
+  const sv=document.getElementById('ex-svg'),pn=document.getElementById('ex-png');if(!sv||!pn)return;
+  sv.onclick=()=>{
+    const done=()=>{sv.textContent='⧉ コピー済';setTimeout(()=>sv.textContent='⧉ SVGコピー',1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(bakedSVG(pi)).then(done).catch(()=>{});
+    else{const ta=document.createElement('textarea');ta.value=bakedSVG(pi);document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  };
+  pn.onclick=()=>{
+    const str=bakedSVG(pi);
+    const blob=new Blob([str],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');c.width=1600;c.height=1000;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#f6f0e0';ctx.fillRect(0,0,1600,1000);
+      ctx.drawImage(img,0,0,1600,1000);
+      URL.revokeObjectURL(url);
+      const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='concept-'+(pi+1)+'.png';a.click();
+      pn.textContent='⬇ 保存済';setTimeout(()=>pn.textContent='⬇ PNG保存(1600×1000)',1200);
+    };
+    img.onerror=()=>URL.revokeObjectURL(url);
+    img.src=url;
+  };
+}
+/* 作品切替 */
+function showPiece(pi){
+  document.querySelectorAll('.piece').forEach(el=>el.classList.toggle('on',+el.dataset.pi===pi));
+  document.querySelectorAll('#pieces button').forEach(b=>b.classList.toggle('on',+b.dataset.pi===pi));
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('on',+t.dataset.pi===pi));
+  buildMeta(pi);
+}
+document.getElementById('pieces').addEventListener('click',e=>{const b=e.target.closest('button[data-pi]');if(b)showPiece(+b.dataset.pi)});
+document.getElementById('film').addEventListener('click',e=>{const t=e.target.closest('.thumb[data-pi]');if(t)showPiece(+t.dataset.pi)});
+
+/* ================= 沸騰アニメーション(カタログ仕様を継承) ================= */
+const boilTimers=new Map();
+const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boilSVG(el){
+  if(REDUCE_MOTION||boilTimers.has(el))return;
+  const d=DMAP[el.dataset.d];if(!d)return;
+  let seed=(Math.random()*99999)|0;
+  boilTimers.set(el,setInterval(()=>{el.innerHTML=renderInner(d,seed=(seed+137)%100000,el.dataset.uid)},140));
+}
+function unboilSVG(el){
+  const t=boilTimers.get(el);if(t===undefined)return;
+  setTimeout(()=>{
+    const stillInside=el.matches(':hover');
+    if(!stillInside){clearInterval(t);boilTimers.delete(el);
+      const d=DMAP[el.dataset.d];
+      el.innerHTML=renderInner(d,+el.dataset.seed,el.dataset.uid);}
+  },60);
+}
+document.addEventListener('mouseover',e=>{
+  const el=e.target.closest('.da');if(el)boilSVG(el);
+});
+document.addEventListener('mouseout',e=>{
+  const el=e.target.closest('.da');if(el)unboilSVG(el);
+});
+document.addEventListener('touchstart',e=>{
+  const el=e.target.closest('.da');if(!el)return;
+  boilSVG(el);
+  setTimeout(()=>{if(boilTimers.has(el)){clearInterval(boilTimers.get(el));boilTimers.delete(el);
+    const d=DMAP[el.dataset.d];el.innerHTML=renderInner(d,+el.dataset.seed,el.dataset.uid);}},1300);
+},{passive:true});
+
+buildAll();
+buildLP();
+</script>
+</body>
+</html>

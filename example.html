@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>handdrawing-skill example</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 20px}
+h1{position:relative;display:inline-block}
+.no{position:absolute;left:-30px;top:-14px;width:150px;color:#c0392b}
+.row{display:flex;gap:24px;margin-top:32px}
+.row>div{width:120px}</style></head><body>
+<h1>見出しに丸囲み<span class="no" data-doodle="circle-loop"></span></h1>
+<p>ホバーすると線が揺れる(沸騰)。</p>
+<div class="row">
+<div data-doodle="arrow-r" style="color:#c0392b"></div>
+<div data-doodle="lightbulb"></div>
+<div data-doodle="t-thanks"></div>
+</div>
+<script src="engine/handdrawn.js"></script>
+<script>HanddrawnSVG.hydrate();HanddrawnSVG.enableBoil();</script>
+</body></html>
