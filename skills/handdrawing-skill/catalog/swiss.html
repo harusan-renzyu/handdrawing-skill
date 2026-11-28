@@ -243,6 +243,138 @@ S['smiley'] = [
   {pts:pts_arc(100,58,24,Math.PI*0.22,Math.PI*0.78,18)}
 ];
 S['pentagram'] = [(()=>{const V5=[];for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;V5.push([100+40*Math.cos(a),60+40*Math.sin(a)])}const order=[0,2,4,1,3];let pts=[];for(let i=1;i<order.length;i++){const a=V5[order[i-1]],b=V5[order[i]];pts.push(...pts_line(a[0],a[1],b[0],b[1],9).slice(0,-1))}pts.push({x:V5[order[4]][0],y:V5[order[4]][1]},{x:V5[0][0],y:V5[0][1]});return {pts,raw:true}})()];
+// === da Vinci notebook series ===
+S['vitruvian'] = [(()=>{
+  const out=[];
+  // square side 80, corners (60,16)-(140,96)
+  out.push({pts:pts_poly([[60,16],[140,16],[140,96],[60,96],[60,16]]),raw:true});
+  // circle center (100,49.6) r 48.5
+  out.push({pts:pts_arc(100,49.6,48.5,0,Math.PI*2,60)});
+  // head
+  out.push({pts:pts_arc(100,22,5.5,0,Math.PI*2,14)});
+  // torso neck->groin
+  out.push({pts:pts_line(100,27.5,100,56,8)});
+  // square-pose horizontal arms through shoulders
+  out.push({pts:pts_line(60,30,140,30,16)});
+  // circle-pose diagonal arms to circle at crown height
+  out.push({pts:pts_line(100,32,65,16,10)});
+  out.push({pts:pts_line(100,32,135,16,10)});
+  // legs together to baseline
+  out.push({pts:pts_line(100,56,100,96,10)});
+  // spread legs onto circle
+  out.push({pts:pts_line(100,56,76,92,10)});
+  out.push({pts:pts_line(100,56,124,92,10)});
+  return out;
+})()].flat();
+
+S['aerial-screw'] = [(()=>{
+  const out=[];
+  const Rr=52,pitch=26,e=14,y0=14;
+  const rim=t=>{return {x:100+Rr*Math.cos(t),y:y0+(pitch/(Math.PI*2))*t+e*Math.sin(t)}};
+  const hub=t=>{return {x:100+8*Math.cos(t),y:y0+(pitch/(Math.PI*2))*t+e*Math.sin(t)*0.35+4}};
+  // outer rim helix 1.5 turns
+  const pts=[];for(let i=0;i<=64;i++){pts.push(rim(i/64*Math.PI*3))}
+  out.push({pts});
+  // inner hub helix
+  const hp=[];for(let i=0;i<=64;i++){hp.push(hub(i/64*Math.PI*3))}
+  out.push({pts:hp});
+  // radial reeds at even intervals
+  for(let k=0;k<9;k++){const t=k/9*Math.PI*3;const a=hub(t),b=rim(t);out.push({pts:pts_line(a.x,a.y,b.x,b.y,3),o:0.75})}
+  // mast
+  out.push({pts:pts_line(97.5,30,97.5,100,10)});
+  out.push({pts:pts_line(102.5,30,102.5,100,10)});
+  // round plate mid-mast
+  out.push({pts:pts_arc(100,62,3.5,0,Math.PI*2,10)});
+  // braces plate->platform rim
+  for(const dx of [-26,-10,10,26]){out.push({pts:pts_line(100,64,100+dx,97,5),o:0.85})}
+  // platform ellipse
+  const ep=[];for(let i=0;i<=40;i++){const a=i/40*Math.PI*2;ep.push({x:100+34*Math.cos(a),y:100+8*Math.sin(a)})}
+  out.push({pts:ep});
+  return out;
+})()].flat();
+
+S['icosahedron'] = [(()=>{
+  const out=[];
+  // thread + loop
+  out.push({pts:pts_line(100,2,100,14,4),o:0.7});
+  out.push({pts:pts_arc(100,16,3.2,0,Math.PI*2,10),o:0.8});
+  const U=[],L=[];
+  for(let k=0;k<5;k++){
+    const aU=(90+72*k)*Math.PI/180;
+    U.push({x:100+37.5*Math.cos(aU),y:43+11*Math.sin(aU)});
+    const aL=(90+36+72*k)*Math.PI/180;
+    L.push({x:100+37.5*Math.cos(aL),y:81+11*Math.sin(aL)});
+  }
+  const T={x:100,y:20},B={x:100,y:104};
+  const seg=(a,b,o)=>out.push({pts:pts_line(a.x,a.y,b.x,b.y,2),o:o||1});
+  for(let k=0;k<5;k++){
+    seg(T,U[k]);                       // top spokes
+    seg(U[k],U[(k+1)%5],0.9);          // upper pentagon
+    seg(U[k],L[k]);seg(U[k],L[(k+1)%5]);// zigzag band (j connects up j, j+1)
+    seg(L[k],L[(k+1)%5],0.9);          // lower pentagon
+    seg(L[k],B);                       // bottom spokes
+  }
+  return out;
+})()].flat();
+
+S['lune-rosette'] = [(()=>{
+  const out=[];
+  const cx=100,cy=58,R=34,s=24; // s = R*cos45
+  // big circle
+  out.push({pts:pts_arc(cx,cy,R,0,Math.PI*2,56)});
+  // inscribed square
+  out.push({pts:pts_poly([[cx-s,cy-s],[cx+s,cy-s],[cx+s,cy+s],[cx-s,cy+s],[cx-s,cy-s]]),raw:true});
+  // 4 outward semicircles (diameter = side 48)
+  out.push({pts:pts_arc(cx,cy-s,s,Math.PI,Math.PI*2,22)});      // top: bulge up
+  out.push({pts:pts_arc(cx+s,cy,s,Math.PI*1.5,Math.PI*2.5,22)}); // right: bulge right
+  out.push({pts:pts_arc(cx,cy+s,s,0,Math.PI,22)});              // bottom: bulge down
+  out.push({pts:pts_arc(cx-s,cy,s,Math.PI*0.5,Math.PI*1.5,22)});// left: bulge left
+  // hatch in top lune (\ direction upper-left->lower-right)
+  for(const ox of [-10,-2,6]){out.push({pts:pts_line(cx+ox-3,cy-s-8,cx+ox+3,cy-s-2,2),o:0.6})}
+  return out;
+})()].flat();
+
+// === academic marginalia series ===
+S['manicule'] = [(()=>{
+  const out=[];
+  // cuff
+  out.push({pts:pts_rr(50,40,28,46,6),closed:true});
+  // single continuous outer contour: thumb -> index -> tip -> fist bottom -> back
+  const thumb=pts_qbez({x:79,y:52},{x:91,y:28},{x:105,y:43},12);
+  const toIdx=pts_line(105,43,118,45,3);
+  const itop=pts_line(118,45,148,41,9);
+  const tip=pts_arc(155,48,7.4,-Math.PI*0.6,Math.PI*0.6,9);
+  const ibot=pts_line(155,55,130,62,8).reverse();
+  // swing down and around the fist mass
+  const side=pts_qbez({x:130,y:62},{x:142,y:72},{x:136,y:82},7);
+  const bottom=pts_qbez({x:136,y:82},{x:110,y:93},{x:82,y:84},12);
+  const contour=[...thumb,...toIdx.slice(1),...itop.slice(1),...tip.slice(1),...ibot.slice(1),...side.slice(1),...bottom.slice(1)];
+  out.push({pts:contour});
+  // knuckle hint arcs inside fist (curled fingers)
+  out.push({pts:pts_arc(100,72,6,Math.PI*1.15,Math.PI*1.85,7),o:0.75});
+  out.push({pts:pts_arc(114,74,6,Math.PI*1.15,Math.PI*1.85,7),o:0.75});
+  out.push({pts:pts_arc(127,73,6,Math.PI*1.15,Math.PI*1.85,7),o:0.75});
+  // cuff creases
+  out.push({pts:pts_line(56,47,56,79,4),o:0.6});
+  out.push({pts:pts_line(71,47,71,79,4),o:0.6});
+  // fingernail
+  out.push({pts:pts_arc(153,48,3.6,-Math.PI*0.55,Math.PI*0.55,6),o:0.8});
+  return out;
+})()].flat();
+
+S['asterism'] = [(()=>{
+  const out=[];
+  const ast=(cx,cy,r)=>{for(let k=0;k<3;k++){const a=k*Math.PI/3-Math.PI/2;out.push({pts:pts_line(cx+r*Math.cos(a),cy+r*Math.sin(a),cx-r*Math.cos(a),cy-r*Math.sin(a),4)})}};
+  ast(100,32,9);ast(80,76,9);ast(120,76,9);
+  return out;
+})()].flat();
+
+S['dagger'] = [(()=>{
+  const out=[];
+  out.push({pts:pts_line(100,16,100,100,14)});
+  out.push({pts:pts_line(80,40,120,40,8)});
+  return out;
+})()].flat();
 S['wave'] = [
   {pts:[
     ...pts_cbez(V(26,96),V(44,34),V(86,12),V(128,26),26),
