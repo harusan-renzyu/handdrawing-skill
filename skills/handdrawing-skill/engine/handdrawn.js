@@ -64,6 +64,11 @@ const DOODLES = [
 {id:'coffee',cat:'illust',n:'Coffee Cup',e:'Coffee Cup',use:'For a <b>break, relaxation, casual meeting</b> mood.'},
 {id:'pencil',cat:'illust',n:'Pencil',e:'Pencil',use:'Tool for <b>writing, editing, noting</b> — a work-in-progress nuance.'},
 {id:'megaphone',cat:'illust',n:'Megaphone',e:'Megaphone',use:'Hand-drawn megaphone for <b>announcements, spreading the word</b>.'},
+{id:'cool-s',cat:'illust',n:'Cool S',e:'Cool S',use:'The legendary school-notebook <b>mystery S</b> — universal childlore graffiti.'},
+{id:'wave',cat:'illust',n:'Surf Wave',e:'Surf Wave',use:'Curling surf wave — the <b>king of notebook doodles</b>.'},
+{id:'cube3d',cat:'illust',n:'3D Cube',e:'3D Cube',use:'Overlapping-squares cube — <b>the most universal margin doodle</b>.'},
+{id:'smiley',cat:'illust',n:'Smiley',e:'Smiley Face',use:'The classic smiley — <b>good vibes</b> and positive tone.'},
+{id:'pentagram',cat:'illust',n:'One-stroke Star',e:'Pentagram Star',use:'The one-stroke star every kid draws — <b>crossing lines left in</b>.'},
 {id:'umbrella',cat:'illust',n:'Umbrella',e:'Umbrella',use:'Expresses <b>protection, insurance, coverage</b> — for risk-mitigation diagrams.'},
 /* ===== Text lettering ===== */
 {id:'t-whatif',cat:'text',n:'"What if?" lettering',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'Hand-lettered English usable as-is for <b>what-if analysis titles and questions</b>.'},
@@ -251,6 +256,36 @@ S['t-sugoi'] = [{pts:pts_wave(46,154,88,5,2.4,32)},{pts:pts_star(170,26,10,4,5)}
 S['t-naruhodo'] = [{pts:pts_wave(46,154,88,5,2.4,32)},{pts:pts_arc(170,26,9,0,Math.PI*2,12),closed:true}];
 S['t-hai'] = [{pts:pts_wave(46,154,92,5,2.2,32)},{pts:pts_line(150,30,158,38,4)},{pts:pts_line(158,38,176,18,6)}];
 S['t-exclaim'] = [{pts:pts_wave(58,140,98,5,2.2,30)}];
+S['cool-s'] = [
+  ...[[82,33,82,51],[100,33,100,51],[118,33,118,51],[82,69,82,87],[100,69,100,87],[118,69,118,87],[82,51,100,69],[100,51,118,69],[82,69,91,60],[118,51,109,60]].map(([a,b,c,d])=>({pts:pts_line(a,b,c,d,6),raw:true})),
+  {pts:[...pts_line(82,33,100,15,5).slice(0,-1),...pts_line(100,15,118,33,5)],raw:true},
+  {pts:[...pts_line(82,87,100,105,5).slice(0,-1),...pts_line(100,105,118,87,5)],raw:true}
+];
+S['cube3d'] = [
+  {pts:[...pts_line(66,42,110,42,8).slice(0,-1),...pts_line(110,42,110,86,8).slice(0,-1),...pts_line(110,86,66,86,8).slice(0,-1),...pts_line(66,86,66,42,8)],closed:true,raw:true},
+  {pts:pts_line(66,42,86,22,5),raw:true},
+  {pts:pts_line(110,42,130,22,5),raw:true},
+  {pts:pts_line(110,86,130,66,5),raw:true},
+  {pts:pts_line(86,22,130,22,8),raw:true},
+  {pts:pts_line(130,22,130,66,8),raw:true}
+];
+S['smiley'] = [
+  {pts:pts_arc(100,60,40,0,Math.PI*2,44),closed:true},
+  {pts:pts_arc(86,50,4.5,0,Math.PI*2,12),closed:true,fill:'rgba(30,28,24,0.85)'},
+  {pts:pts_arc(114,50,4.5,0,Math.PI*2,12),closed:true,fill:'rgba(30,28,24,0.85)'},
+  {pts:pts_arc(100,58,24,Math.PI*0.22,Math.PI*0.78,18)}
+];
+S['pentagram'] = [(()=>{const V5=[];for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;V5.push([100+40*Math.cos(a),60+40*Math.sin(a)])}const order=[0,2,4,1,3];let pts=[];for(let i=1;i<order.length;i++){const a=V5[order[i-1]],b=V5[order[i]];pts.push(...pts_line(a[0],a[1],b[0],b[1],9).slice(0,-1))}pts.push({x:V5[order[4]][0],y:V5[order[4]][1]},{x:V5[0][0],y:V5[0][1]});return {pts,raw:true}})()];
+S['wave'] = [
+  {pts:[
+    ...pts_cbez(V(26,96),V(44,34),V(86,12),V(128,26),26),
+    ...pts_cbez(V(128,26),V(158,36),V(150,68),V(118,60),18).slice(1)
+  ]},
+  {pts:pts_spiral(122,48,2,9,1.5,20)},
+  {pts:pts_wave(28,172,98,2.5,1.4,40)},
+  {pts:pts_arc(140,42,5,-0.6,2.2,8)},
+  {pts:pts_arc(149,55,3.5,-0.9,1.9,7)}
+];
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37});
 
 /* ================= Renderer ================= */
@@ -370,7 +405,7 @@ function renderInner(d, seed){
     }
     if(s.closed) base = s.raw ? base.concat([base[0]]) : base.concat(base.slice(0,3));
     const passes = OPTS.double?2:1;
-    const op = (OPTS.double?0.55:0.95)*(s.o||1);
+    const op = (OPTS.double?0.55:0.95)*(s.o||1)*(0.84+rng()*0.16);
     for(let k=0;k<passes;k++){
       let jp = jitterPts(base,j,rng);
       /* Pen flick: extend open-stroke ends along the tangent direction */
