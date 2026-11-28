@@ -15,7 +15,11 @@
 
 ## Boil — hover and the ink comes alive
 
-![boil animation demo](media/boil-demo.mp4)
+<p align="center">
+  <img src="media/boil-demo.gif" alt="boil animation demo" width="960">
+</p>
+
+<p align="center"><a href="media/boil-demo.mp4">▶ full quality video (mp4)</a></p>
 
 Open <a href="demo.html">demo.html</a> locally to feel it yourself — while hovered, every stroke re-renders with shifting seeds, the classic hand-drawn "boil" effect used in real pen-and-paper animation.
 
