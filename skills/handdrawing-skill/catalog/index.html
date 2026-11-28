@@ -284,7 +284,7 @@ const DOODLES = [
 {id:'lune-rosette',cat:'illust',n:'月形ロゼット',e:'Lune Rosette',use:'円と正方形から咲く三日月 — <b>円積問題の遊び</b>。'},
 {id:'manicule',cat:'illust',n:'指差し手',e:'Manicule',use:'写本の余白で500年使われた — <b>最古の注釈記号</b>。'},
 {id:'asterism',cat:'illust',n:'アステリズム',e:'Asterism',use:'三角に並んだ3つの星 — <b>写本の重要箇所マーク</b>。'},
-{id:'dagger',cat:'illust',n:'ダガー(剣符)',e:'Dagger',use:'脚注記号の第二席 — <b>アスタリスクの次に使う剣符</b>。'},
+{id:'dagger',cat:'illust',n:'ダブルダガー(剣符)',e:'Dagger',use:'脚注記号の第二席 — <b>アスタリスクの次に使う剣符</b>。'},
 {id:'umbrella',cat:'illust',n:'傘',e:'Umbrella',use:'<b>守る・保険・カバー</b>の表現。リスク対策の図に。'},
 /* ===== 文字表現 ===== */
 {id:'t-whatif',cat:'text',n:'What if? レタリング',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'<b>what-if分析の題名・問いかけ</b>にそのまま使える手書き欧文。'},
@@ -620,8 +620,9 @@ S['asterism'] = [(()=>{
 
 S['dagger'] = [(()=>{
   const out=[];
-  out.push({pts:pts_line(100,16,100,100,14)});
-  out.push({pts:pts_line(80,40,120,40,8)});
+  out.push({pts:pts_line(100,18,100,98,14)});
+  out.push({pts:pts_line(76,40,124,40,8)});
+  out.push({pts:pts_line(76,66,124,66,8)});
   return out;
 })()].flat();
 S['wave'] = [

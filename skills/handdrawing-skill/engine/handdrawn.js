@@ -75,7 +75,7 @@ const DOODLES = [
 {id:'lune-rosette',cat:'illust',n:'Lune Rosette',e:'Lune Rosette',use:'Crescents blooming from circle and square — <b>the circle-squaring game</b>.'},
 {id:'manicule',cat:'illust',n:'Manicule',e:'Manicule',use:'Five centuries in manuscript margins — <b>the oldest annotation mark</b>.'},
 {id:'asterism',cat:'illust',n:'Asterism',e:'Asterism',use:'Three asterisks in a triangle — <b>medieval nota-bene mark</b>.'},
-{id:'dagger',cat:'illust',n:'Dagger',e:'Dagger',use:'Second in the footnote order — <b>the siglum after the asterisk</b>.'},
+{id:'dagger',cat:'illust',n:'Double Dagger',e:'Dagger',use:'Second in the footnote order — <b>the siglum after the asterisk</b>.'},
 {id:'umbrella',cat:'illust',n:'Umbrella',e:'Umbrella',use:'Expresses <b>protection, insurance, coverage</b> — for risk-mitigation diagrams.'},
 /* ===== Text lettering ===== */
 {id:'t-whatif',cat:'text',n:'"What if?" lettering',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'Hand-lettered English usable as-is for <b>what-if analysis titles and questions</b>.'},
@@ -411,8 +411,9 @@ S['asterism'] = [(()=>{
 
 S['dagger'] = [(()=>{
   const out=[];
-  out.push({pts:pts_line(100,16,100,100,14)});
-  out.push({pts:pts_line(80,40,120,40,8)});
+  out.push({pts:pts_line(100,18,100,98,14)});
+  out.push({pts:pts_line(76,40,124,40,8)});
+  out.push({pts:pts_line(76,66,124,66,8)});
   return out;
 })()].flat();
 S['wave'] = [
