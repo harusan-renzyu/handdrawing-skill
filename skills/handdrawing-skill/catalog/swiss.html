@@ -79,6 +79,7 @@ const V=(x,y)=>({x,y});
 function pts_line(x1,y1,x2,y2,n=10){const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push({x:x1+(x2-x1)*t,y:y1+(y2-y1)*t})}return p}
 function pts_arc(cx,cy,r,a0,a1,n=28){const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)})}return p}
 function pts_qbez(p0,pc,p1,n=18){const p=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;p.push({x:u*u*p0.x+2*u*t*pc.x+t*t*p1.x,y:u*u*p0.y+2*u*t*pc.y+t*t*p1.y})}return p}
+function pts_cbez(p0,p1,p2,p3,n=22){const p=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;p.push({x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y})}return p}
 function pts_poly(pts){return pts.map(p=>V(p[0],p[1]))}
 function pts_wave(x0,x1,y,amp,freq,n=44){const p=[];for(let i=0;i<=n;i++){const t=i/n;p.push({x:x0+(x1-x0)*t,y:y+amp*Math.sin(t*Math.PI*2*freq)})}return p}
 function pts_rr(x,y,w,h,r,n=6){const pts=[];const corner=(cx,cy,a0,a1)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)})}};
