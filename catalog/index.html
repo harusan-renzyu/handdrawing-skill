@@ -480,6 +480,15 @@ function smoothD(pts){
   }
   const l=pts[pts.length-1];d+=` L ${l.x.toFixed(1)} ${l.y.toFixed(1)}`;return d;
 }
+function denseRawPts(pts,sub){
+  const out=[];
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1];
+    for(let k=0;k<sub;k++){const t=k/sub;out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}
+  }
+  out.push(pts[pts.length-1]);
+  return out;
+}
 function rawD(pts){
   if(pts.length<2) return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
   return 'M'+pts.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');
@@ -581,8 +590,15 @@ function renderInner(d, seed){
           const fj=jitterPts(base,j*0.5,rng);
           inner+=`<path d="${s.raw?rawD(fj):smoothD(fj)}" fill="${fillFor(s.fill)}" opacity="${(op*0.9).toFixed(2)}"/>`;
         }
-        const dd = s.raw ? rawD(jp) : smoothD(jp);
-        inner+=`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${wNum.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(2)}"/>`;
+        let dd=null;
+        if(!s.closed){
+          const taper=OPTS.pressure/100*0.9;
+          const dense=denseRawPts(jp,4);
+          if(taper>0.02&&pathLen(dense)>28){
+            inner+=`<path d="${ribbonD(dense,wNum,taper,rng,rng()*6.28)}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
+          } else dd=s.raw?rawD(jp):smoothD(jp);
+        } else dd=s.raw?rawD(jp):smoothD(jp);
+        if(dd)inner+=`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${wNum.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(2)}"/>`;
       } else {
         const taper = OPTS.pressure/100*0.9;
         const dense = smoothPts(jp,5);
