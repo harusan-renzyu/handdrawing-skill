@@ -5,11 +5,11 @@ description: Generate hand-drawn style SVG doodles (arrows, circles, checks, sta
 
 # Hand-Drawn SVG Doodles
 
-Generate hand-drawn style SVG assets programmatically. 52 built-in doodles across 3 categories: annotation marks, illustrations, and text lettering (Japanese + English). Zero dependencies, fully offline.
+Generate hand-drawn style SVG assets programmatically. 57 built-in doodles across 3 categories: annotation marks, illustrations, and text lettering (Japanese + English). Zero dependencies, fully offline.
 
 ## Files
 
-- `engine/handdrawn.js` — the generative engine + all 52 doodle definitions. Self-contained; copy it into the user's project.
+- `engine/handdrawn.js` — the generative engine + all 57 doodle definitions. Self-contained; copy it into the user's project.
 - `catalog/` — browsable catalog pages. Open `catalog/index.html` for the full asset browser with live style controls.
 - `catalog/swiss.html`, `swiss2.html`, `swiss3.html` — **Swiss-design samples**: strict grid + grotesque type + hand-drawn annotation layer in red/black. The recommended reference for high-quality usage.
 - `demo.html` — minimal showcase used for the boil-animation video.
@@ -33,13 +33,13 @@ Or generate a raw SVG string: `HanddrawnSVG.svg('arrow-r')` and inject/export it
 - `HanddrawnSVG.svg(id, {uid, vb, par})` → SVG markup string (seeded = reproducible)
 - `HanddrawnSVG.hydrate(root)` → render into all `[data-doodle]` elements. Optional `data-vb` / `data-par` attributes override viewBox / preserveAspectRatio (use `par="none"` + wide viewBox to stretch dividers/underlines)
 - `HanddrawnSVG.enableBoil()` → one-time setup; hover/touch re-renders lines with shifting seeds (hand-drawn "boil" animation). Respects `prefers-reduced-motion`
-- `HanddrawnSVG.list()` → all 52 ids
+- `HanddrawnSVG.list()` → all 57 ids
 - `HanddrawnSVG.opts({rough, width, warp, pressure, color, anim})` → change global style. Defaults: rough 1.5, width 3.4, warp 7.5, pressure 100 — keep roughness LOW (1–2); pressure does the real hand-drawn work (tapered stroke ribbons)
 
-## Doodle ids (52)
+## Doodle ids (57)
 
 **Marks**: arrow-r, arrow-bent, arrow-dbl, arrow-straight, arrow-up, elbow, uline-wave, uline-dbl, uline-straight, circle-loop, box-loop, double-circle, check, cross, star, highlight, sticky, divider, checkbox, strike, dots
-**Illustrations**: bubble, thought, ribbon, lightning, spiral, cloud, sun, flower, heart, sparkle, cursor, moon, lightbulb, coffee, pencil, megaphone, umbrella
+**Illustrations**: bubble, thought, ribbon, lightning, spiral, cloud, sun, flower, heart, sparkle, cursor, moon, lightbulb, coffee, pencil, megaphone, umbrella, cool-s, wave, cube3d, smiley, pentagram
 **Text**: t-whatif, t-note, t-memo, t-idea, t-ok (English) / t-memo-jp(メモ), t-idea-jp(アイデア), t-chui(注意), t-nani(何?), t-exclaim(!), t-thanks(ありがとう), t-sugoi(すごい!), t-naruhodo(なるほど), t-hai(はい) (Japanese)
 
 ## Design guidance

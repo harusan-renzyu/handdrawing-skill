@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>instagram caption — handdrawing-skill</title>
+<style>
+  :root{--ink:#1a1a18;--grey:#8a887f;--red:#e0483d;--paper:#f4f2ec;--hair:#d8d5cc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding:56px 24px 120px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:28px;letter-spacing:-0.02em;margin-bottom:6px}
+  .sub{color:var(--grey);font-size:14px;margin-bottom:40px}
+  .facts{background:#fff;border:1px solid var(--hair);padding:20px 24px;font-size:14px;line-height:1.8;margin-bottom:36px}
+  .facts b{color:var(--red)}
+  .block{background:#fff;border:1px solid var(--hair);margin-bottom:28px}
+  .blockhead{display:flex;align-items:baseline;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--hair)}
+  .blockhead h2{font-size:15px;font-weight:700}
+  .blockhead .cnt{font-size:12px;color:var(--grey)}
+  .copy{padding:18px 20px;white-space:pre-wrap;font-size:15px;line-height:1.75;font-family:inherit}
+  .btns{padding:0 20px 16px;display:flex;gap:10px}
+  button{font:inherit;font-size:13px;padding:8px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--ink)}
+  button:active{opacity:.7}
+  .note{font-size:13px;color:var(--grey);line-height:1.8;margin:8px 0 28px;padding:0 4px}
+  ol.note{margin-left:20px}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:10px 22px;opacity:0;transition:opacity .25s;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>instagram caption — handdrawing-skill</h1>
+  <div class="sub">カルーセル投稿用。各ブロックの「コピー」ボタンでそのまま貼り付けられる</div>
+
+  <div class="facts">
+    <b>リンクの仕様(2025年時点の確認済み事実):</b><br>
+    フィード投稿のキャプション内URLは<b>クリッカブルにならない</b>(Instagramの仕様。テキストとして表示されるだけ)。<br>
+    そのため定石は <b>「link in bio」誘導</b> — プロフィールのリンク欄(最大5件)にGitHub URLを登録し、キャプションでは「link in bio」と書く。<br>
+    それでも短いURLは本文に併記する価値がある( PC版ではコピー可能・スクショも残る・検索性の証明になる)。<br>
+    ※ビジネスアカウント向けに「投稿内リンク」機能が段階ロールアウト中との情報あり — 投稿画面にリンク追加欄があれば使う。
+  </div>
+
+  <div class="block">
+    <div class="blockhead"><h2>① メインキャプション(これを投稿文に貼る)</h2><span class="cnt" id="c1"></span></div>
+    <div class="copy" id="main">Every doodle in this carousel was drawn by JavaScript — no images, no fonts.
+
+52 hand-drawn SVG assets for Claude Code: arrows, circle-loops, checks, highlights, speech bubbles. One dependency-free engine generates them all — and they boil like real ink when you hover.
+
+Install the skill, then just ask Claude to annotate your UI.
+
+install:
+/plugin install handdrawing-skill --marketplace harusan-renzyu/handdrawing-skill
+
+free · MIT license
+→ full repo + demo: link in bio
+github.com/harusan-renzyu/handdrawing-skill
+
+#claudecode #svg #javascript #webdev #frontend #opensource #devtools #uiuxdesign #swissdesign #creativecoding #designengineering #coding</div>
+    <div class="btns"><button onclick="cp('main',this)">コピー</button></div>
+  </div>
+
+  <div class="note">
+    構成の意図: 1行目はフィードで「…続きを読む」に潰れないよう単独のフック(125文字以内)。installコマンドはモバイルアプリ内ではコピーできないが、PC版では可能+スクショとして残る+「Claude Codeのスキルだ」という文脈証明になる。URLはクリック不可だが検索・手打ち用に併記。ハッシュタグはキャプション末尾に含めた(2200文字制限内)。
+  </div>
+
+  <div class="block">
+    <div class="blockhead"><h2>② 代替: 短い版(ミニマルにいく場合)</h2><span class="cnt" id="c2"></span></div>
+    <div class="copy" id="short">52 hand-drawn SVG doodles, generated entirely in code.
+
+a free skill for Claude Code — install it, then ask Claude to annotate any UI with ink that boils on hover.
+
+link in bio · free · MIT
+
+#claudecode #svg #opensource #webdev #creativecoding #frontend #devtools</div>
+    <div class="btns"><button onclick="cp('short',this)">コピー</button></div>
+  </div>
+
+  <div class="block">
+    <div class="blockhead"><h2>③ プロフィールbioの設定文(リンク誘導の受け皿)</h2><span class="cnt"></span></div>
+    <div class="copy" id="bio">hand-drawn SVG doodles for Claude Code — generated entirely in code. free · MIT ↓</div>
+    <div class="btns"><button onclick="cp('bio',this)">コピー</button></div>
+  </div>
+
+  <div class="note">
+    bio側の操作(これはアプリで自分でやる): プロフィール → プロフィールを編集 → リンク → 外部リンクを追加 → <b>https://github.com/harusan-renzyu/handdrawing-skill</b> を登録。これが唯一のクリッカブル導線。
+  </div>
+
+  <div class="block">
+    <div class="blockhead"><h2>④ 参考: ハッシュタグだけ別管理したい場合</h2><span class="cnt"></span></div>
+    <div class="copy" id="tags">#claudecode #svg #javascript #webdev #frontend #opensource #devtools #uiuxdesign #swissdesign #creativecoding #designengineering #coding #handdrawn #typescript #ui #ux #webdesign #indiedev #buildinpublic #ai</div>
+    <div class="btns"><button onclick="cp('tags',this)">コピー</button></div>
+  </div>
+
+  <div class="note">
+    ハッシュタグ運用のメモ: 上限は30個。①には厳選12個を混入済み(多すぎるとスパム判定されやすいという説あり)。④は拡張20個版 — 「ハッシュタグは最初のコメントに書く」流派なら①からタグ行を削ってこちらを初コメに貼る。効果差は不明瞭なので①のままでも問題ない。
+  </div>
+
+  <div class="block">
+    <div class="blockhead"><h2>⑤ 投稿時チェックリスト</h2><span class="cnt"></span></div>
+    <ol class="note" style="padding:16px 20px 16px 40px;margin:0">
+      <li>カルーセルに slide1〜7 を順番通りに入れる(順序がストーリー)</li>
+      <li>キャプションに①を貼る</li>
+      <li>投稿<b>前</b>にbioへGitHubリンクを登録しておく(導線を先に開通)</li>
+      <li>投稿後、ストーリーズにもシェア — ストーリーズはリンクステッカーが<b>クリッカブル</b>なので、そこにGitHub URLを直で貼れる(最重要の補助導線)</li>
+      <li>場所・タグ付けは不要。ALTテキストを入れるとアクセシビリティ向上(任意)</li>
+    </ol>
+  </div>
+</div>
+<div class="toast" id="toast">copied</div>
+<script>
+function count(id, out){
+  const n=document.getElementById(id).textContent.length;
+  const el=document.getElementById(out);
+  if(el) el.textContent=n+' / 2200 chars';
+}
+count('main','c1'); count('short','c2');
+function cp(id, btn){
+  const t=document.getElementById(id).textContent;
+  const done=()=>{const tt=document.getElementById('toast');tt.style.opacity=1;setTimeout(()=>tt.style.opacity=0,1200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(()=>fallback());
+  }else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');
+    ta.value=t;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');ta.remove();done();
+  }
+}
+</script>
+</body>
+</html>

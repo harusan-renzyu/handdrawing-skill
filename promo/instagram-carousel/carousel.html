@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'PS2P';src:url('press-start-2p.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#fafaf7; --ink:#161412; --red:#E30613; --grey:#8a857c; --hair:#d8d4c9;
+}
+body{background:#666;font-family:'Helvetica Neue',Helvetica,Arial,'Hiragino Sans',sans-serif}
+.slide{
+  position:relative;width:1080px;height:1350px;background:var(--paper);
+  overflow:hidden;margin:40px auto;color:var(--ink);
+}
+.grotesque{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.rule{position:absolute;left:64px;right:64px;height:1px;background:var(--ink)}
+.meta{font-size:19px;letter-spacing:.02em;color:var(--ink)}
+.meta.grey{color:var(--grey)}
+.num-small{font-size:20px;font-weight:700}
+
+/* ============ S1 カバー ============ */
+#s1 .topleft{position:absolute;left:64px;top:48px}
+#s1 .topright{position:absolute;right:64px;top:48px;text-align:right}
+#s1 .ruletop{top:96px}
+#bignum{
+  position:absolute;left:34px;top:118px;
+  font-size:760px;font-weight:700;letter-spacing:-0.045em;line-height:0.95;
+}
+#bignum .dot{color:var(--red)}
+#s1ring{position:absolute;left:24px;top:106px;width:1010px;height:760px;color:var(--red);z-index:5}
+#s1ring svg{width:100%;height:100%}
+#s1sub{
+  position:absolute;left:64px;top:1010px;font-size:64px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;
+}
+#s1sub .thin{font-weight:400;color:var(--grey);font-size:56px}
+#s1 .rulebtm{top:1200px}
+#s1meta{position:absolute;left:64px;top:1232px;display:flex;gap:44px}
+#s1meta span{font-size:21px;color:var(--ink)}
+#s1meta b{color:var(--red)}
+
+/* ============ S2 インストール ============ */
+#s2 .topleft{position:absolute;left:64px;top:48px}
+#s2 .topright{position:absolute;right:64px;top:48px;text-align:right}
+#s2 .ruletop{top:96px}
+#cmd{
+  position:absolute;left:64px;top:350px;line-height:1.28;font-weight:700;letter-spacing:-0.01em;
+}
+#cmd .l1{font-size:56px;color:var(--grey);font-weight:400}
+#cmd .l2{font-size:76px;display:block;margin-top:20px}
+#cmd .l3{font-size:40px;color:var(--grey);font-weight:400;display:block;margin-top:14px}
+#s2ring{position:absolute;color:var(--red);overflow:visible}
+#s2ring svg{overflow:visible}
+#s2ring svg{width:100%;height:100%}
+#claudebox{
+  position:absolute;left:64px;top:770px;display:flex;align-items:center;gap:26px;
+}
+#claudebox img{width:74px;height:74px}
+#claudebox .t{font-size:42px;font-weight:700}
+#claudebox .t small{display:block;font-size:22px;font-weight:400;color:var(--grey);margin-top:4px}
+#s2flow{position:absolute;left:64px;right:64px;top:1000px}
+#s2flow .frule{height:1px;background:var(--hair)}
+#s2flow .frow{display:flex;align-items:baseline;gap:26px;padding:13px 0}
+#s2flow .fno{font-size:20px;font-weight:700;color:var(--red);width:40px}
+#s2flow .ftx{font-size:25px;color:var(--ink)}
+#s2 .rulebtm{top:1200px}
+#s2note{position:absolute;left:64px;top:1232px;font-size:21px}
+
+/* ============ 作例スライド共通 ============ */
+.work .idx{position:absolute;left:64px;top:48px;font-size:26px;font-weight:700}
+.work .idx span{color:var(--red)}
+.work .wtitle{position:absolute;right:64px;top:48px;text-align:right;font-size:19px;color:var(--grey)}
+.work .ruletop{top:96px}
+.work .frame{
+  position:absolute;left:64px;top:180px;width:952px;
+  border:1px solid var(--ink);padding:14px;background:#fff;
+}
+.work .frame img{width:100%;display:block}
+.work .wcap{position:absolute;left:64px;top:1090px;font-size:44px;font-weight:700;letter-spacing:-0.01em}
+.work .wcap small{display:block;font-size:21px;font-weight:400;color:var(--grey);margin-top:10px;letter-spacing:0}
+.work .wnum{
+  position:absolute;right:56px;top:1120px;font-size:150px;font-weight:700;color:var(--paper);
+  -webkit-text-stroke:2px var(--hair);letter-spacing:-0.04em;line-height:1;
+}
+.work .rulebtm{top:1200px}
+.work .wmeta{position:absolute;left:64px;top:1232px;font-size:19px;color:var(--grey)}
+
+/* ============ S6 標本グリッド ============ */
+#s6 .topleft{position:absolute;left:64px;top:48px}
+#s6 .topright{position:absolute;right:64px;top:48px;text-align:right}
+#s6 .ruletop{top:96px}
+#specimen{
+  position:absolute;left:64px;top:140px;width:952px;
+  display:grid;grid-template-columns:repeat(6,1fr);
+  border-top:1px solid var(--hair);border-left:1px solid var(--hair);
+}
+#specimen .sp{
+  border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);
+  aspect-ratio:1.32/1;display:flex;align-items:center;justify-content:center;
+}
+#specimen .sp svg{width:84%;height:84%;color:var(--ink)}
+#specimen .spcap{
+  aspect-ratio:auto;border-left:none;justify-content:flex-end;align-items:center;
+  padding-right:26px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:21px;color:var(--grey);letter-spacing:0.01em;text-align:right;
+}
+#specimen .spcap b{color:var(--red);font-weight:700}
+#s6cap{position:absolute;left:64px;top:1236px;font-size:21px}
+#s6cap b{color:var(--red)}
+
+/* ============ S7 CTA ============ */
+#s7 .topleft{position:absolute;left:64px;top:48px}
+#s7 .topright{position:absolute;right:64px;top:48px;text-align:right}
+#s7 .ruletop{top:96px}
+#url{
+  position:absolute;left:64px;top:290px;font-weight:700;letter-spacing:-0.02em;line-height:1.16;
+}
+#url .u1{font-size:50px;color:var(--grey);font-weight:400;display:block}
+#url .u2{font-size:96px;display:block}
+#url .u3{font-size:96px;display:block;color:var(--ink)}
+#s7line{position:absolute;left:64px;top:618px;width:840px;height:64px;color:var(--red)}
+#s7line svg{width:100%;height:100%}
+#s7check{position:absolute;right:100px;top:1090px;width:120px;height:80px;color:var(--red);transform:rotate(-6deg)}
+#s7check svg{width:100%;height:100%}
+#s7 .rulebtm{top:1000px}
+#s7meta{position:absolute;left:64px;top:1040px;font-size:23px;line-height:1.7}
+#s7meta .lic{font-size:30px;font-weight:700;color:var(--ink)}
+#s7claude{position:absolute;left:64px;top:1226px;display:flex;align-items:center;gap:16px}
+#s7claude img{width:40px;height:40px}
+#s7claude span{font-size:20px;color:var(--grey)}
+</style>
+</head>
+<body>
+
+<!-- S1 カバー -->
+<section class="slide" id="s1">
+  <div class="topleft meta"><b>handdrawing-skill</b></div>
+  <div class="topright meta grey">for Claude Code<br>vol.1</div>
+  <div class="rule ruletop"></div>
+  <div id="bignum">57<span class="dot">.</span></div>
+  <div id="s1ring" data-doodle="circle-loop" data-vb="0 0 200 120" data-par="none"></div>
+  <div id="s1sub">hand-drawn SVG doodles<br><span class="thin">— generated entirely in code.</span></div>
+  <div class="rule rulebtm"></div>
+  <div id="s1meta"><span><b>57</b> assets</span><span>zero dependencies</span><span>MIT license</span></div>
+</section>
+
+<!-- S2 インストール -->
+<section class="slide" id="s2">
+  <div class="topleft meta"><b>install</b> — one command</div>
+  <div class="topright meta grey">01 — how</div>
+  <div class="rule ruletop"></div>
+  <div id="cmd">
+    <span class="l1">/plugin install</span>
+    <span class="l2">handdrawing-skill</span>
+    <span class="l3">--marketplace harusan-renzyu/handdrawing-skill</span>
+  </div>
+  <div id="s2ring" data-doodle="box-loop" data-vb="0 0 200 120" data-par="none"></div>
+  <div id="claudebox">
+    <img src="claude-icon.svg" alt="Claude">
+    <div class="t">for Claude Code<small>installs as a plugin — updates with one command</small></div>
+  </div>
+  <div id="s2flow">
+    <div class="frule"></div>
+    <div class="frow"><span class="fno">01</span><span class="ftx">install with one command</span></div>
+    <div class="frule"></div>
+    <div class="frow"><span class="fno">02</span><span class="ftx">ask for hand-drawn annotations in any page</span></div>
+    <div class="frule"></div>
+    <div class="frow"><span class="fno">03</span><span class="ftx">57 doodles, boiling on hover</span></div>
+    <div class="frule"></div>
+  </div>
+  <div class="rule rulebtm"></div>
+  <div id="s2note" class="meta">requires Claude Code v2.1.275+ — manual install also available</div>
+</section>
+
+<!-- S3 作例01 -->
+<section class="slide work" id="s3">
+  <div class="idx"><span>01</span> / 03 — works</div>
+  <div class="wtitle">swiss series<br>included samples</div>
+  <div class="rule ruletop"></div>
+  <div class="frame"><img src="hi-swiss.png"></div>
+  <div class="wcap">Service poster.<small>strict grid + grotesque type — hand-drawn annotation layer on top</small></div>
+  <div class="rule rulebtm"></div>
+  <div class="wmeta">annotations: circle-loop / wave underline / bent arrow — live-generated</div>
+</section>
+
+<!-- S4 作例02 -->
+<section class="slide work" id="s4">
+  <div class="idx"><span>02</span> / 03 — works</div>
+  <div class="wtitle">swiss series<br>included samples</div>
+  <div class="rule ruletop"></div>
+  <div class="frame"><img src="hi-swiss2.png"></div>
+  <div class="wcap">Event poster.<small>numerals at poster scale — one red column, sparse marks</small></div>
+  <div class="rule rulebtm"></div>
+  <div class="wmeta">annotations: red ring / check / memo — live-generated</div>
+</section>
+
+<!-- S5 作例03 -->
+<section class="slide work" id="s5">
+  <div class="idx"><span>03</span> / 03 — works</div>
+  <div class="wtitle">swiss series<br>included samples</div>
+  <div class="rule ruletop"></div>
+  <div class="frame"><img src="hi-swiss3.png"></div>
+  <div class="wcap">Editorial spec sheet.<small>two-column editorial grid — margin notes in ink</small></div>
+  <div class="rule rulebtm"></div>
+  <div class="wmeta">annotations: wave underline / bent arrow / checks — live-generated</div>
+</section>
+
+<!-- S6 標本 -->
+<section class="slide" id="s6">
+  <div class="topleft meta"><b>specimen</b> — 49 of 57</div>
+  <div class="topright meta grey">+ 8 more in japanese</div>
+  <div class="rule ruletop"></div>
+  <div id="specimen"></div>
+</section>
+
+<!-- S7 CTA -->
+<section class="slide" id="s7">
+  <div class="topleft meta"><b>free</b> — MIT license</div>
+  <div class="topright meta grey">link below</div>
+  <div class="rule ruletop"></div>
+  <div id="url">
+    <span class="u1">github.com</span>
+    <span class="u2">harusan-renzyu</span>
+    <span class="u3">/handdrawing-skill</span>
+  </div>
+  <div id="s7line" data-doodle="uline-wave" data-vb="0 30 200 60" data-par="none"></div>
+  <div class="rule rulebtm"></div>
+  <div id="s7meta">
+    <span class="lic">Commercial use OK. Remix OK. Free.</span><br>
+    The engine is one dependency-free JS file — try it in any browser.<br>
+    No build step. Copy it in and start drawing.
+  </div>
+  <div id="s7claude"><img src="claude-icon.svg" alt="Claude"><span>made for Claude Code</span></div>
+</section>
+
+<script src="handdrawn.js"></script>
+<script>
+HanddrawnSVG.opts({rough:1.2,width:4.5,pressure:100,color:'red'});
+HanddrawnSVG.hydrate();
+/* box-loopをテキストに決定論的フィット: インクbboxを測りviewBoxをタイト化 → コンテナ=テキストbbox+マージン */
+(function(){
+  const host=document.getElementById('s2ring');
+  const svg=host.querySelector('svg');
+  const target=document.querySelector('#cmd .l2');
+  if(!svg||!target)return;
+  /* 非均一ストレッチで線幅が歪むのを防ぐ: ストローク幅をスクリーン単位で固定 */
+  svg.querySelectorAll('path').forEach(p=>p.setAttribute('vector-effect','non-scaling-stroke'));
+  const ink=svg.getBBox();
+  const pad=2;
+  svg.setAttribute('viewBox',`${ink.x-pad} ${ink.y-pad} ${ink.width+pad*2} ${ink.height+pad*2}`);
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.style.width='100%';svg.style.height='100%';
+  const slide=document.getElementById('s2').getBoundingClientRect();
+  /* display:block のbboxはコンテナ幅に引っ張られるため、Rangeで実テキスト幅を測る */
+  const range=document.createRange();
+  range.selectNodeContents(target);
+  const t=range.getBoundingClientRect();
+  const M=26;
+  host.style.left=(t.x-slide.x-M)+'px';
+  host.style.top=(t.y-slide.y-13)+'px';
+  host.style.width=(t.width+M*2)+'px';
+  host.style.height=(t.height+26)+'px';
+})();
+/* S6 標本グリッド — 全52素材を墨一色で */
+(function(){
+  const JP=['t-memo-jp','t-idea-jp','t-chui','t-nani','t-thanks','t-sugoi','t-naruhodo','t-hai'];
+  const ids=HanddrawnSVG.list().map(d=>d.id).filter(id=>!JP.includes(id));
+  const box=document.getElementById('specimen');
+  HanddrawnSVG.opts({color:'ink',width:4});
+  ids.forEach((id,i)=>{
+    const cell=document.createElement('div');
+    cell.className='sp';
+    cell.innerHTML=HanddrawnSVG.svg(id,{uid:'sp'+i});
+    box.appendChild(cell);
+  });
+  const cap=document.createElement('div');
+  cap.className='sp spcap';
+  cap.style.gridColumn='span 4';
+  cap.innerHTML='every asset drawn live by one engine — <b>no images, no fonts</b>';
+  box.appendChild(cap);
+})();
+</script>
+</body>
+</html>
