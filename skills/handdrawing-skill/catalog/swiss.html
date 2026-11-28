@@ -158,8 +158,13 @@ S['sticky'] = [
   {pts:pts_wave(74,126,74,4,2.5,30)}
 ];
 S['bubble'] = [
-  {pts:pts_rr(52,36,96,54,14,8),closed:true},
-  {pts:[...pts_line(76,88,70,108,6).slice(0,-1),...pts_line(70,108,94,88,8)],raw:true}
+  {pts:(()=>{const b=pts_rr(52,36,96,54,14,8);
+    return [...b.slice(0,18),
+      ...pts_line(134,90,102,90,5).slice(1),
+      ...pts_line(102,90,80,114,9).slice(1),
+      ...pts_line(80,114,72,90,8).slice(1),
+      ...pts_line(72,90,66,90,4).slice(1),
+      ...b.slice(18)]})(),closed:true,raw:true}
 ];
 S['thought'] = [
   {pts:pts_cloud(104,58,30),closed:true},
