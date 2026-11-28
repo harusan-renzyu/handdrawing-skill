@@ -237,16 +237,16 @@ const DOODLES = [
 {id:'n-halo',n:'ハローリング'},{id:'land-hills',n:'丘・地面'},{id:'n-dash',n:'画面タイトル'}
 ];
 const S = {};
-S['arrow-r'] = [
-  {pts:pts_qbez(V(32,84),V(92,90),V(138,60))},
-  {pts:pts_line(138,60,166,46)},
-  {pts:pts_line(138,60,158,80)}
-];
-S['arrow-bent'] = [
-  {pts:[...pts_line(36,96,36,58,8).slice(0,-1),...pts_qbez(V(36,58),V(58,38),V(96,40),16)]},
-  {pts:pts_line(96,40,118,34)},
-  {pts:pts_line(96,40,106,60)}
-];
+S['arrow-r'] = (()=>{
+  const ax=Math.atan2(60-90,138-92);
+  const barb=(sgn)=>({pts:pts_line(138,60,138+Math.cos(ax+Math.PI+sgn*0.62)*27,60+Math.sin(ax+Math.PI+sgn*0.62)*27,7)});
+  return [{pts:pts_qbez(V(32,84),V(92,90),V(138,60))},barb(1),barb(-1)];
+})();
+S['arrow-bent'] = (()=>{
+  const ax=Math.atan2(40-38,96-58);
+  const barb=(sgn)=>({pts:pts_line(96,40,96+Math.cos(ax+Math.PI+sgn*0.62)*24,40+Math.sin(ax+Math.PI+sgn*0.62)*24,7)});
+  return [{pts:[...pts_line(36,96,36,58,8).slice(0,-1),...pts_qbez(V(36,58),V(58,38),V(96,40),16)]},barb(1),barb(-1)];
+})();
 S['arrow-dbl'] = [
   {pts:pts_qbez(V(30,42),V(100,36),V(170,42))},
   {pts:pts_line(170,42,148,33)},{pts:pts_line(170,42,150,51)},
@@ -279,12 +279,12 @@ S['elbow'] = [
   {pts:pts_line(104,92,90,84)},{pts:pts_line(104,92,118,84)}
 ];
 S['arrow-straight'] = [
-  {pts:pts_line(34,62,136,62,14)},
-  {pts:pts_line(136,62,162,50,8)},{pts:pts_line(136,62,162,74,8)}
+  {pts:pts_line(34,62,162,62,16)},
+  {pts:pts_line(162,62,138,50,8)},{pts:pts_line(162,62,138,74,8)}
 ];
 S['checkbox'] = [
   {pts:pts_rr(56,44,54,54,9,6),closed:true},
-  {pts:[V(68,72),V(80,86),V(100,60)]}
+  {pts:[...pts_line(68,72,80,86,8).slice(0,-1),...pts_line(80,86,100,60,12)],raw:true}
 ];
 S['sticky'] = [
   {pts:[
@@ -565,16 +565,16 @@ function renderInner(d, seed, uid){
         }
         let dd=null;
         if(!s.closed){
-          const taper=OPTS.pressure/100*0.9;
           const dense=denseRawPts(jp,4);
+          const taper=OPTS.pressure/100*0.9*Math.min(1,pathLen(dense)/70);
           if(taper>0.02&&pathLen(dense)>28){
             inner+=`<path d="${ribbonD(dense,wNum,taper,rng,rng()*6.28)}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
           } else dd=s.raw?rawD(jp):smoothD(jp);
         } else dd=s.raw?rawD(jp):smoothD(jp);
         if(dd)inner+=`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${wNum.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op.toFixed(2)}"/>`;
       } else {
-        const taper = OPTS.pressure/100*0.9;
         const dense = smoothPts(jp,5);
+        const taper = OPTS.pressure/100*0.9*Math.min(1,pathLen(dense)/70);
         if(taper>0.02 && pathLen(dense)>28){
           inner+=`<path d="${ribbonD(dense,wNum,taper,rng,rng()*6.28)}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
         } else {
