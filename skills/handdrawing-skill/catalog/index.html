@@ -1104,7 +1104,7 @@ document.addEventListener('touchstart',e=>{
 })();
 </script>
 
-<div id="bc-cur" style="position:fixed;left:0;top:0;width:44px;z-index:99999;pointer-events:none;will-change:transform;color:var(--ink,#2b2620)"></div>
+<div id="bc-cur" style="position:fixed;left:0;top:0;width:48px;z-index:99999;pointer-events:none;will-change:transform;color:var(--ink,#2b2620)"></div>
 <style>html.fine-pointer,html.fine-pointer *{cursor:none!important}</style>
 <script>
 (function(){
@@ -1170,7 +1170,7 @@ function tick(){
     requestAnimationFrame(tick);return;
   }
   if(mode==='perch'){
-    cur.style.transform=`translate(${cx-20}px,${cy-16}px) rotate(0deg) scaleX(1)`;
+    cur.style.transform=`translate(${cx-22}px,${cy-18}px) rotate(0deg) scaleX(1)`;
     requestAnimationFrame(tick);return;
   }
   const nowUp=Math.floor(performance.now()/130)%2===0;
@@ -1178,7 +1178,7 @@ function tick(){
   if(Math.abs(dx)>2)lastFlip=dx<0?-1:1;
   const targetRot=sp>4?Math.max(-28,Math.min(28,dy*0.55))*lastFlip:0;
   rot+=(targetRot-rot)*0.12;
-  cur.style.transform=`translate(${cx-22}px,${cy-18}px) rotate(${rot}deg) scaleX(${lastFlip})`;
+  cur.style.transform=`translate(${cx-24}px,${cy-20}px) rotate(${rot}deg) scaleX(${lastFlip})`;
   requestAnimationFrame(tick);
 }
 let arrowMode=false;
