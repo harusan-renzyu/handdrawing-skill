@@ -155,7 +155,7 @@ footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); font
       <a href="#text">文字表現</a>
       <a href="../whatif-screen-catalog/index.html" title="what-if画面パターン集(同じUIUXcatalogs内の別カタログ)">what-if画面カタログ ↗</a>
     </nav>
-    <div class="themes" data-theme-switch>
+    <div class="themes" data-theme-switch><button id="bc-toggle" class="on" title="鳥カーソル/マウスカーソル切替">鳥</button>
       <button data-t="light">Light</button><button data-t="auto" class="on">Auto</button><button data-t="dark">Dark</button>
     </div>
   </div>
@@ -1174,6 +1174,13 @@ function tick(){
   cur.style.transform=`translate(${cx-22}px,${cy-18}px) rotate(${rot}deg) scaleX(${lastFlip})`;
   requestAnimationFrame(tick);
 }
+const tg=document.getElementById('bc-toggle');
+if(tg)tg.addEventListener('click',()=>{
+  const on=document.documentElement.classList.toggle('fine-pointer');
+  tg.classList.toggle('on',on);
+  cur.style.display=on?'block':'none';
+  if(on)lastMove=performance.now();
+});
 requestAnimationFrame(tick);
 })();
 </script>
