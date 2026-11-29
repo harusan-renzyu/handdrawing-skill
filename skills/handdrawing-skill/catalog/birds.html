@@ -736,6 +736,27 @@ const GROUPS = {
 let cardSeq = 0;
 
 /* ============ pencil test rig ============ */
+S['flapdown']=[(()=>{
+  const out=[];
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:96+26*Math.cos(a),y:66+14*Math.sin(a)-4*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  out.push({pts:pts_arc(122,52,11,0,Math.PI*2,18)});
+  out.push({pts:pts_line(132,50,143,54,4)});
+  out.push({pts:pts_line(132,57,143,54,4)});
+  out.push({pts:pts_arc(125,49,1.8,0,Math.PI*2,8),fill:'currentColor'});
+  const w1=pts_qbez({x:94,y:58},{x:84,y:98},{x:56,y:106},12);
+  const w2=pts_qbez({x:56,y:106},{x:66,y:82},{x:90,y:64},10);
+  out.push({pts:[...w1,...w2.slice(1)]});
+  out.push({pts:pts_qbez({x:58,y:104},{x:50,y:110},{x:42,y:108},5)});
+  out.push({pts:pts_qbez({x:62,y:99},{x:55,y:106},{x:48,y:103},5),o:0.85});
+  out.push({pts:pts_qbez({x:98,y:62},{x:108,y:88},{x:126,y:94},10),o:0.6});
+  out.push({pts:pts_line(70,70,48,78,5)});
+  out.push({pts:pts_line(71,75,52,86,5)});
+  out.push({pts:pts_line(72,66,46,68,5),o:0.8});
+  out.push({pts:pts_line(92,79,98,86,3),o:0.8});
+  return out;
+})()].flat();
+
 const S230=1.55; // pose-units -> px scale (svg width 230 / viewBox 200)
 // stroke-index surgery: drop in-pose branches (+ baked notes in sing)
 function variant(id,drop){const d=DOODLES.find(x=>x.id===id);
@@ -744,21 +765,29 @@ const POSE={
   perch:{d:variant('bird-perched',[8]),ax:88,ay:92},
   hop:{d:variant('bird-hop',[10,11,12]),ax:88,ay:94},
   flap:{d:variant('bird-flap',[]),ax:96,ay:66},
+  flapdown:{d:{id:'flapdown-v',n:'flapdown',seed:31,strokes:S['flapdown']},ax:96,ay:66},
   sing:{d:variant('bird-sing',[8,11,12,13,14,15,16]),ax:88,ay:92}
 };
 // stage branches: hand-drawn static background layer
-function branchDoodle(seed,leaf){const st=[
-  {pts:pts_wave(20,190,62,2.2,1.3,40)},
+function branchDoodle(seed,leaf,mirror){const st=[
+  {pts:pts_wave(-10,215,62,2.2,1.1,46)},
+  {pts:pts_wave(-10,120,66,1.6,1.0,26),o:.55},
+  {pts:pts_line(120,66,150,64,8),o:.5},
   {pts:pts_qbez({x:150,y:61},{x:163,y:46},{x:170,y:33},8)},
+  {pts:pts_qbez({x:152,y:62},{x:160,y:52},{x:166,y:44},6),o:.7},
   {pts:pts_qbez({x:70,y:62},{x:78,y:50},{x:88,y:46},7),o:.85},
-  {pts:pts_line(20,62,8,66,4),o:.8}
+  {pts:pts_qbez({x:88,y:46},{x:95,y:43},{x:100,y:44},4),o:.6},
+  {pts:pts_line(20,62,8,66,4),o:.8},
+  {pts:pts_arc(112,63,2.6,0,Math.PI*2,7),o:.75},
+  {pts:pts_line(40,64,52,63.2,4),o:.45},{pts:pts_line(96,64.5,106,63.8,4),o:.45},{pts:pts_line(128,63,138,62.6,4),o:.45}
 ];
 if(leaf){st.push({pts:pts_qbez({x:170,y:33},{x:177,y:21},{x:187,y:19},6)});
 st.push({pts:pts_qbez({x:170,y:33},{x:179,y:28},{x:187,y:19},6)});
 st.push({pts:pts_line(172,31,183,22,3),o:.7})}
+if(mirror){for(const s2 of st){for(const p of s2.pts){p.x=200-p.x}}}
 return {id:'br',n:'branch',seed,strokes:st}}
 const brLEl=document.getElementById('brL'),brREl=document.getElementById('brR');
-brLEl.innerHTML=renderSVG(branchDoodle(11),11);brREl.innerHTML=renderSVG(branchDoodle(29,true),29);
+brLEl.innerHTML=renderSVG(branchDoodle(11),11);brREl.innerHTML=renderSVG(branchDoodle(29,true,true),29);
 // anchor spots on stage
 const SPOT_L={x:200,y:470}, SPOT_R={x:700,y:380};
 // quaver mini-doodle for floating notes
@@ -801,7 +830,7 @@ function setCap(html){if(cap.dataset.v!==html){cap.dataset.v=html;cap.innerHTML=
 // master clock (freezable via ?t=sec for verification)
 const q=new URLSearchParams(location.search);const freeze=q.has('t')?parseFloat(q.get('t')):null;
 let start=performance.now();
-let lastNoteT=-9;brREl.style.transform='';brREl.style.transform='';brREl.style.transform='';
+let lastNoteT=-9;brREl.style.transform='';brREl.style.transform='';brREl.style.transform='';brREl.style.transform='';brREl.style.transform='';
 function frame(now){
   const t=freeze!==null?freeze:((now-start)/1000)%T;
   let x,y,rot=0,sx=1,sy=1,flip=1;
@@ -813,7 +842,7 @@ function frame(now){
     sy=1-0.2*easeIO(p);sx=1+0.12*easeIO(p);
     setCap('踏ん張る — <b>Anticipation</b> + <b>Squash</b>(溜める)');
   }else if(t<3.05){ // FLAP L->R
-    setPose('flap');const p=easeIO((t-2.05)/1.0);
+    setPose(Math.floor(t*7)%2?'flapdown':'flap');const p=easeIO((t-2.05)/1.0);
     const b=bez(PATH_L2R.p0,PATH_L2R.c,PATH_L2R.p1,p),tn=bezTan(PATH_L2R.p0,PATH_L2R.c,PATH_L2R.p1,p);
     x=b.x;y=b.y+4.5*Math.sin(t*44)*Math.sin(Math.PI*p);
     rot=clamp(Math.atan2(tn.y,tn.x)*180/Math.PI,-27,27);
@@ -837,7 +866,7 @@ function frame(now){
     sy=1-0.2*easeIO(p);sx=1+0.12*easeIO(p);
     setCap('振り返りの予備動作 — <b>Anticipation</b>');
   }else if(t<8.0){ // FLAP back R->L
-    setPose('flap');flip=-1;const p=easeIO((t-7.0)/1.0);
+    setPose(Math.floor(t*7)%2?'flapdown':'flap');flip=-1;const p=easeIO((t-7.0)/1.0);
     const b=bez(PATH_R2L.p0,PATH_R2L.c,PATH_R2L.p1,p),tn=bezTan(PATH_R2L.p0,PATH_R2L.c,PATH_R2L.p1,p);
     x=b.x;y=b.y+4.5*Math.sin(t*44)*Math.sin(Math.PI*p);
     rot=clamp(-Math.atan2(tn.y,tn.x)*180/Math.PI,-27,27);
