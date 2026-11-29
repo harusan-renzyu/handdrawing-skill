@@ -762,7 +762,10 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 let lastFlip=1;
 let lastMove=performance.now();
 addEventListener('mousemove',()=>{lastMove=performance.now()});
-const dSing=DOODLES.find(d=>d.id==='bird-sing'),dPerch=DOODLES.find(d=>d.id==='bird-perched');
+const _s0=DOODLES.find(d=>d.id==='bird-sing'),_p0=DOODLES.find(d=>d.id==='bird-perched');
+// strip baked-in branch strokes (index 8) — keep the notes in sing
+const dSing={..._s0,strokes:_s0.strokes.filter((st,i)=>i!==8)};
+const dPerch={..._p0,strokes:_p0.strokes.filter((st,i)=>i!==8)};
 let mode='follow';
 function perchSpot(){
   const r=document.getElementById('perchrule').getBoundingClientRect();
