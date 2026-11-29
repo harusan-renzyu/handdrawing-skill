@@ -495,7 +495,7 @@ S['smiley'] = [
   {pts:pts_arc(114,50,4.5,0,Math.PI*2,12),closed:true,fill:'rgba(30,28,24,0.85)'},
   {pts:pts_arc(100,58,24,Math.PI*0.22,Math.PI*0.78,18)}
 ];
-S['pentagram'] = [(()=>{const V5=[];for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;V5.push([100+40*Math.cos(a),60+40*Math.sin(a)])}const order=[0,2,4,1,3];let pts=[];for(let i=1;i<order.length;i++){const a=V5[order[i-1]],b=V5[order[i]];pts.push(...pts_line(a[0],a[1],b[0],b[1],9).slice(0,-1))}pts.push({x:V5[order[4]][0],y:V5[order[4]][1]},{x:V5[0][0],y:V5[0][1]});return {pts,raw:true}})()];
+S['pentagram'] = [(()=>{const V5=[];for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;V5.push([100+40*Math.cos(a),60+40*Math.sin(a)])}const order=[4,1,3,0,2];let pts=[];for(let i=1;i<order.length;i++){const a=V5[order[i-1]],b=V5[order[i]];pts.push(...pts_line(a[0],a[1],b[0],b[1],9).slice(0,-1))}pts.push({x:V5[order[4]][0],y:V5[order[4]][1]},{x:V5[order[0]][0],y:V5[order[0]][1]});return {pts,raw:true}})()];
 // === da Vinci notebook series ===
 S['vitruvian'] = [(()=>{
   const out=[];
@@ -702,12 +702,15 @@ S['bird-flap'] = [(()=>{
   out.push({pts:pts_line(132,50,143,54,4)});
   out.push({pts:pts_line(132,57,143,54,4)});
   out.push(birdEye(125,49));
-  // raised wing: single clean petal silhouette (exaggerated, arc principle)
-  const w1=pts_qbez({x:92,y:58},{x:76,y:14},{x:52,y:12},12);
-  const w2=pts_qbez({x:52,y:12},{x:66,y:34},{x:88,y:52},10);
+  // broad raised wing: bowed leading edge, wide chord tapering to tip (solid drawing)
+  const w1=pts_qbez({x:94,y:56},{x:80,y:2},{x:48,y:8},12);
+  const w2=pts_qbez({x:48,y:8},{x:66,y:30},{x:90,y:50},10);
   out.push({pts:[...w1,...w2.slice(1)]});
+  // separated primary flicks at wingtip (follow-through lag)
+  out.push({pts:pts_qbez({x:50,y:10},{x:42,y:4},{x:34,y:7},5)});
+  out.push({pts:pts_qbez({x:55,y:16},{x:47,y:12},{x:40,y:17},5),o:0.85});
   // far wing smaller behind (overlapping action)
-  out.push({pts:pts_qbez({x:98,y:54},{x:104,y:24},{x:124,y:20},10),o:0.65});
+  out.push({pts:pts_qbez({x:98,y:54},{x:106,y:30},{x:124,y:26},10),o:0.6});
   // tail spread
   out.push({pts:pts_line(70,70,48,78,5)});
   out.push({pts:pts_line(71,75,52,86,5)});
