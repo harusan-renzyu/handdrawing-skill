@@ -1131,7 +1131,7 @@ S['bc-flapdown']=[(()=>{
   return out;
 })()].flat();
 // hand-drawn arrow cursor (classic pointer shape, outline)
-S['bc-arrow']=[{pts:pts_poly([[60,15],[60,98],[82,79],[95,111],[108,105],[95,73],[121,71],[60,15]]),raw:true}];
+S['bc-arrow']=[{pts:pts_poly([[60,15],[60,98],[82,79],[95,111],[108,105],[95,73],[121,71],[60,15]]),raw:true,w:2.4}];
 const dArrow={id:'bc-ar',n:'arrow',seed:3,strokes:S['bc-arrow']};
 const cur=document.getElementById('bc-cur');
 const strip=(d,drop)=>({id:d.id+'-bc',n:d.n,seed:3,strokes:d.strokes.filter((s,i)=>!drop.includes(i))});
