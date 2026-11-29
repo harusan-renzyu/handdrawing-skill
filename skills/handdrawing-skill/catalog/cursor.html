@@ -10,7 +10,8 @@ h1{font-size:34px;font-weight:800}
 .sub{font-size:13px;line-height:2;color:rgba(43,38,32,.75);margin-top:12px;max-width:600px}
 .sub b{color:var(--ink)}
 .demo{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
-.demo a,.demo button{font-size:13px;padding:12px 22px;border:1px solid var(--hair);background:#fff;color:var(--ink);text-decoration:none;border-radius:6px}
+.demo a,.demo button{font-size:13px;padding:12px 22px;border:1px solid var(--hair);background:#fff;color:var(--ink);text-decoration:none;border-radius:6px;transition:all .18s}
+.demo a:hover,.demo button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .demo button{font-family:inherit}
 .notebox{margin-top:40px;padding:22px 26px;border:1px solid var(--hair);background:#fff;font-size:12.5px;line-height:2}
 .notebox code{background:#f0ede4;padding:1px 6px;font-size:11.5px}
@@ -18,7 +19,7 @@ h1{font-size:34px;font-weight:800}
 #cur svg{width:100%;display:block;overflow:visible}
 </style></head><body>
 <div class="wrap">
-<div class="kicker">BIRD CURSOR — hand-drawn SVG</div>
+<hr id="perchrule" style="border:none;border-top:1px solid var(--ink);margin-bottom:34px"><div class="kicker">BIRD CURSOR — hand-drawn SVG</div>
 <h1>羽ばたく鳥のカーソル</h1>
 <p class="sub">マウスを動かすと<b>翼を上下に打って追いかけてくる</b>。止まると滑空し、進行方向に機体を傾ける。線は140msごとに沸騰。標準の <code>cursor: url()</code> では静止画しか出せないので、<b>cursor:none + DOM追従</b>方式——どのページにも数行で埋め込める。</p>
 <div class="demo">
@@ -754,21 +755,47 @@ const cur=document.getElementById('cur');
 const dUp=DOODLES.find(d=>d.id==='bird-flap'),dDn=DOODLES.find(d=>d.id==='flapdown-c');
 let seed=500,up=true;
 function draw(){cur.innerHTML=renderSVG(up?dUp:dDn,seed)}
-setInterval(()=>{seed=(seed+137)%100000;draw()},140);
+setInterval(()=>{if(mode!=="perch"){seed=(seed+137)%100000;draw()}},140);
 draw();
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,rot=0;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 let lastFlip=1;
+let lastMove=performance.now();
+addEventListener('mousemove',()=>{lastMove=performance.now()});
+const dSing=DOODLES.find(d=>d.id==='bird-sing'),dPerch=DOODLES.find(d=>d.id==='bird-perched');
+let mode='follow';
+function perchSpot(){
+  const r=document.getElementById('perchrule').getBoundingClientRect();
+  return{x:innerWidth*0.32,y:r.top+1};
+}
+function draw2(d){cur.innerHTML=renderSVG(d,seed)}
+setInterval(()=>{
+  if(mode==='perch'){
+    // resting on the rule: alternate singing (with baked notes) and quiet perching
+    const ph=Math.floor(performance.now()/2300)%2;
+    seed=(seed+137)%100000;
+    draw2(ph?dSing:dPerch);
+  }
+},700);
 function tick(){
-  // lerp follow — the bird chases the cursor
-  const dx=mx-cx,dy=my-cy;
-  cx+=dx*0.14;cy+=dy*0.14;
+  const idle=performance.now()-lastMove;
+  if(mode!=='perch'&&idle>5000)mode='flyto';
+  if(mode!=='follow'&&idle<120)mode='follow';
+  let tx=mx,ty=my,ease=0.14;
+  if(mode==='flyto'||mode==='perch'){const s=perchSpot();tx=s.x;ty=s.y-4;ease=0.06}
+  const dx=tx-cx,dy=ty-cy;
+  cx+=dx*ease;cy+=dy*ease;
   const sp=Math.hypot(dx,dy);
-  // flap while moving fast, glide (wings up) when slow/still
+  if(mode==='flyto'&&sp<8){mode='perch'}
+  if(mode==='perch'){
+    // sit on the rule, upright, no rotation; pose handled by the interval
+    cur.style.transform=`translate(${cx-20}px,${cy-16}px) rotate(0deg) scaleX(1)`;
+    requestAnimationFrame(tick);return;
+  }
+  // flying states: alternate wing poses while moving
   const nowUp=Math.floor(performance.now()/130)%2===0;
-  const wantFlap=sp>6;
+  const wantFlap=sp>6||mode==='flyto';
   if(wantFlap)up=nowUp;else up=true;
-  // tilt toward velocity; flip horizontally when heading left
   if(Math.abs(dx)>2)lastFlip=dx<0?-1:1;
   const targetRot=sp>4?Math.max(-28,Math.min(28,dy*0.55))*lastFlip:0;
   rot+=(targetRot-rot)*0.12;
