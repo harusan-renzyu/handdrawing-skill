@@ -406,6 +406,108 @@ const TEXTS = {
  's-note':{t:'※すべてコードで生成',x:100,y:52,size:19,rot:-2},
  's-no':{t:'Nº 001',x:100,y:56,size:34,rot:-3}
 };
+// === bird series — disney 12 principles applied to static poses ===
+// shared parts as functions
+function birdEye(x,y){return {pts:pts_arc(x,y,1.8,0,Math.PI*2,8),fill:'currentColor'}}
+function birdLegs(x,y,gap){return [{pts:pts_line(x-gap,y,x-gap,y+13,4)},{pts:pts_line(x+gap,y,x+gap,y+13,4)}]}
+
+S['bird-perched'] = [(()=>{
+  const out=[];
+  // body: tilted ellipse-ish blob (solid drawing)
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:90+24*Math.cos(a),y:58+19*Math.sin(a)+3*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  // head
+  out.push({pts:pts_arc(114,36,12,0,Math.PI*2,18)});
+  // beak: small triangle right
+  out.push({pts:pts_line(125,34,136,38,4)});
+  out.push({pts:pts_line(125,41,136,38,4)});
+  out.push(birdEye(117,33));
+  // wing: inner curve
+  out.push({pts:pts_qbez({x:82,y:52},{x:94,y:62},{x:86,y:74},10)});
+  // tail: fan lines down-left
+  out.push({pts:pts_line(68,62,48,76,5)});
+  out.push({pts:pts_line(69,67,52,82,5)});
+  // branch with slight wave
+  out.push({pts:pts_wave(36,164,94,1.6,1.5,30)});
+  out.push(...birdLegs(90,77,7));
+  return out;
+})()].flat();
+
+S['bird-hop'] = [(()=>{
+  const out=[];
+  // ANTICIPATION+SQUASH: compressed wide body crouched before launch
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:88+29*Math.cos(a),y:64+13*Math.sin(a)+2*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  // head lowered forward
+  out.push({pts:pts_arc(116,48,11,0,Math.PI*2,18)});
+  out.push({pts:pts_line(126,46,137,50,4)});
+  out.push({pts:pts_line(126,53,137,50,4)});
+  out.push(birdEye(119,45));
+  // wing tucked
+  out.push({pts:pts_qbez({x:80,y:60},{x:92,y:66},{x:84,y:75},8)});
+  // tail raised (counterbalance)
+  out.push({pts:pts_line(62,58,44,46,5)});
+  out.push({pts:pts_line(64,63,48,52,5)});
+  // legs bent, pushing off
+  out.push({pts:pts_qbez({x:84,y:75},{x:82,y:84},{x:85,y:93},6)});
+  out.push({pts:pts_qbez({x:94,y:75},{x:92,y:84},{x:95,y:93},6)});
+  // branch
+  out.push({pts:pts_wave(36,164,96,1.6,1.5,30)});
+  // motion arcs up-right (arc principle)
+  out.push({pts:pts_arc(132,30,10,-2.2,-0.6,6),o:0.55});
+  out.push({pts:pts_arc(146,38,10,-2.2,-0.6,6),o:0.55});
+  return out;
+})()].flat();
+
+S['bird-flap'] = [(()=>{
+  const out=[];
+  // STRETCH: elongated body in flight, wings up on arcs
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:96+26*Math.cos(a),y:66+14*Math.sin(a)-4*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  // head forward
+  out.push({pts:pts_arc(122,52,11,0,Math.PI*2,18)});
+  out.push({pts:pts_line(132,50,143,54,4)});
+  out.push({pts:pts_line(132,57,143,54,4)});
+  out.push(birdEye(125,49));
+  // raised wing: single clean petal silhouette (exaggerated, arc principle)
+  const w1=pts_qbez({x:92,y:58},{x:76,y:14},{x:52,y:12},12);
+  const w2=pts_qbez({x:52,y:12},{x:66,y:34},{x:88,y:52},10);
+  out.push({pts:[...w1,...w2.slice(1)]});
+  // far wing smaller behind (overlapping action)
+  out.push({pts:pts_qbez({x:98,y:54},{x:104,y:24},{x:124,y:20},10),o:0.65});
+  // tail spread
+  out.push({pts:pts_line(70,70,48,78,5)});
+  out.push({pts:pts_line(71,75,52,86,5)});
+  out.push({pts:pts_line(72,66,46,68,5),o:0.8});
+  // legs tucked
+  out.push({pts:pts_line(92,79,98,86,3),o:0.8});
+  return out;
+})()].flat();
+
+S['bird-sing'] = [(()=>{
+  const out=[];
+  // EXAGGERATION: head thrown back, beak wide open; SECONDARY: notes
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:88+23*Math.cos(a),y:60+18*Math.sin(a)+3*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  // head tilted up
+  out.push({pts:pts_arc(108,38,12,0,Math.PI*2,18)});
+  // beak WIDE open upward
+  out.push({pts:pts_line(116,30,130,20,4)});
+  out.push({pts:pts_line(118,38,132,32,4)});
+  out.push(birdEye(110,34));
+  // wing
+  out.push({pts:pts_qbez({x:80,y:54},{x:92,y:62},{x:84,y:74},10)});
+  // tail
+  out.push({pts:pts_line(66,64,46,78,5)});
+  out.push({pts:pts_line(67,69,50,84,5)});
+  // branch
+  out.push({pts:pts_wave(36,164,96,1.6,1.5,30)});
+  out.push(...birdLegs(88,78,7));
+  // musical notes (secondary action): two simple quavers
+  const note=(x,y)=>{out.push({pts:pts_arc(x,y,3.4,0,Math.PI*2,8)});out.push({pts:pts_line(x+3.2,y,x+3.2,y-12,3)});out.push({pts:pts_qbez({x:x+3.2,y:y-12},{x:x+9,y:y-10},{x:x+9,y:y-5},4)})};
+  note(142,30);note(158,44);
+  return out;
+})()].flat();
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37;if(TEXTS[d.id])d.text=TEXTS[d.id]});
 const DMAP={};DOODLES.forEach(d=>DMAP[d.id]=d);
 
