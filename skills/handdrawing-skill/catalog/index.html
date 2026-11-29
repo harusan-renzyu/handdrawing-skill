@@ -1130,6 +1130,9 @@ S['bc-flapdown']=[(()=>{
   out.push({pts:pts_line(72,66,46,68,5),o:0.8});
   return out;
 })()].flat();
+// hand-drawn arrow cursor (classic pointer shape, outline)
+S['bc-arrow']=[{pts:pts_poly([[60,15],[60,98],[82,79],[95,111],[108,105],[95,73],[121,71],[60,15]]),raw:true}];
+const dArrow={id:'bc-ar',n:'arrow',seed:3,strokes:S['bc-arrow']};
 const cur=document.getElementById('bc-cur');
 const strip=(d,drop)=>({id:d.id+'-bc',n:d.n,seed:3,strokes:d.strokes.filter((s,i)=>!drop.includes(i))});
 const D={
@@ -1142,7 +1145,7 @@ let seed=500,up=true,mode='follow';
 function draw(d){cur.innerHTML=renderSVG(d||D[up?'up':'dn'],seed)}
 setInterval(()=>{seed=(seed+137)%100000;
   if(mode==='perch'){const ph=Math.floor(performance.now()/2300)%2;draw(ph?D.sing:D.perch)}
-  else draw();
+  else if(arrowMode)drawArrow();else draw();
 },140);
 draw();
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,rot=0,lastFlip=1,lastMove=performance.now();
@@ -1154,7 +1157,7 @@ function perchSpot(){
 }
 function tick(){
   const idle=performance.now()-lastMove;
-  if(mode!=='perch'&&idle>5000)mode='flyto';
+  if(!arrowMode&&mode!=='perch'&&idle>5000)mode='flyto';
   if(mode!=='follow'&&idle<120)mode='follow';
   let tx=mx,ty=my,ease=0.14;
   if(mode==='flyto'||mode==='perch'){const s=perchSpot();tx=s.x;ty=s.y-4;ease=0.06}
@@ -1162,6 +1165,10 @@ function tick(){
   cx+=dx*ease;cy+=dy*ease;
   const sp=Math.hypot(dx,dy);
   if(mode==='flyto'&&sp<8)mode='perch';
+  if(arrowMode){
+    cur.style.transform=`translate(${mx-12}px,${my-3}px)`;
+    requestAnimationFrame(tick);return;
+  }
   if(mode==='perch'){
     cur.style.transform=`translate(${cx-20}px,${cy-16}px) rotate(0deg) scaleX(1)`;
     requestAnimationFrame(tick);return;
@@ -1174,12 +1181,15 @@ function tick(){
   cur.style.transform=`translate(${cx-22}px,${cy-18}px) rotate(${rot}deg) scaleX(${lastFlip})`;
   requestAnimationFrame(tick);
 }
+let arrowMode=false;
+function drawArrow(){cur.innerHTML=renderSVG(dArrow,seed)}
 const tg=document.getElementById('bc-toggle');
 if(tg)tg.addEventListener('click',()=>{
-  const on=document.documentElement.classList.toggle('fine-pointer');
-  tg.classList.toggle('on',on);
-  cur.style.display=on?'block':'none';
-  if(on)lastMove=performance.now();
+  arrowMode=!arrowMode;
+  tg.classList.toggle('on',!arrowMode);
+  tg.textContent=arrowMode?'➤':'鳥';
+  mode='follow';
+  if(arrowMode)drawArrow();else if(arrowMode)drawArrow();else draw();
 });
 requestAnimationFrame(tick);
 })();
