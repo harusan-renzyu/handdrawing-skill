@@ -1103,5 +1103,80 @@ document.addEventListener('touchstart',e=>{
   document.querySelectorAll('[data-theme-switch] button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.t)));
 })();
 </script>
+
+<div id="bc-cur" style="position:fixed;left:0;top:0;width:44px;z-index:99999;pointer-events:none;will-change:transform;color:var(--ink,#2b2620)"></div>
+<style>html.fine-pointer,html.fine-pointer *{cursor:none!important}</style>
+<script>
+(function(){
+if(!matchMedia('(pointer:fine)').matches)return;
+document.documentElement.classList.add('fine-pointer');
+// wing-down pose (not in catalog engine)
+S['bc-flapdown']=[(()=>{
+  const out=[];
+  const body=[];for(let i=0;i<=36;i++){const a=i/36*Math.PI*2;body.push({x:96+26*Math.cos(a),y:66+14*Math.sin(a)-4*Math.cos(a)})}
+  out.push({pts:body,closed:true});
+  out.push({pts:pts_arc(122,52,11,0,Math.PI*2,18)});
+  out.push({pts:pts_line(132,50,143,54,4)});
+  out.push({pts:pts_line(132,57,143,54,4)});
+  out.push({pts:pts_arc(125,49,1.8,0,Math.PI*2,8),fill:'currentColor'});
+  const w1=pts_qbez({x:94,y:58},{x:84,y:98},{x:56,y:106},12);
+  const w2=pts_qbez({x:56,y:106},{x:66,y:82},{x:90,y:64},10);
+  out.push({pts:[...w1,...w2.slice(1)]});
+  out.push({pts:pts_qbez({x:58,y:104},{x:50,y:110},{x:42,y:108},5)});
+  out.push({pts:pts_qbez({x:62,y:99},{x:55,y:106},{x:48,y:103},5),o:0.85});
+  out.push({pts:pts_qbez({x:98,y:62},{x:108,y:88},{x:126,y:94},10),o:0.6});
+  out.push({pts:pts_line(70,70,48,78,5)});
+  out.push({pts:pts_line(71,75,52,86,5)});
+  out.push({pts:pts_line(72,66,46,68,5),o:0.8});
+  return out;
+})()].flat();
+const cur=document.getElementById('bc-cur');
+const strip=(d,drop)=>({id:d.id+'-bc',n:d.n,seed:3,strokes:d.strokes.filter((s,i)=>!drop.includes(i))});
+const D={
+  up:DOODLES.find(d=>d.id==='bird-flap'),
+  dn:{id:'bc-fd',n:'fd',seed:5,strokes:S['bc-flapdown']},
+  sing:strip(DOODLES.find(d=>d.id==='bird-sing'),[8]),
+  perch:strip(DOODLES.find(d=>d.id==='bird-perched'),[8])
+};
+let seed=500,up=true,mode='follow';
+function draw(d){cur.innerHTML=renderSVG(d||D[up?'up':'dn'],seed)}
+setInterval(()=>{seed=(seed+137)%100000;
+  if(mode==='perch'){const ph=Math.floor(performance.now()/2300)%2;draw(ph?D.sing:D.perch)}
+  else draw();
+},140);
+draw();
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,rot=0,lastFlip=1,lastMove=performance.now();
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now()});
+function perchSpot(){
+  const h=document.querySelector('header');
+  const r=h?h.getBoundingClientRect():{bottom:56};
+  return{x:innerWidth*0.42,y:r.bottom+1};
+}
+function tick(){
+  const idle=performance.now()-lastMove;
+  if(mode!=='perch'&&idle>5000)mode='flyto';
+  if(mode!=='follow'&&idle<120)mode='follow';
+  let tx=mx,ty=my,ease=0.14;
+  if(mode==='flyto'||mode==='perch'){const s=perchSpot();tx=s.x;ty=s.y-4;ease=0.06}
+  const dx=tx-cx,dy=ty-cy;
+  cx+=dx*ease;cy+=dy*ease;
+  const sp=Math.hypot(dx,dy);
+  if(mode==='flyto'&&sp<8)mode='perch';
+  if(mode==='perch'){
+    cur.style.transform=`translate(${cx-20}px,${cy-16}px) rotate(0deg) scaleX(1)`;
+    requestAnimationFrame(tick);return;
+  }
+  const nowUp=Math.floor(performance.now()/130)%2===0;
+  up=(sp>6||mode==='flyto')?nowUp:true;
+  if(Math.abs(dx)>2)lastFlip=dx<0?-1:1;
+  const targetRot=sp>4?Math.max(-28,Math.min(28,dy*0.55))*lastFlip:0;
+  rot+=(targetRot-rot)*0.12;
+  cur.style.transform=`translate(${cx-22}px,${cy-18}px) rotate(${rot}deg) scaleX(${lastFlip})`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+
 </body>
 </html>
