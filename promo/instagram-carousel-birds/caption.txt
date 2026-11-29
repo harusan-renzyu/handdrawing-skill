@@ -1,0 +1,9 @@
+手書きの鳥が、動き出す。
+
+手書きSVG素材カタログの鳥たちを、ディズニー十二原則のタイミングで切り替える「鉛筆テスト」を作りました。線は140msごとに描き直されて沸騰し、予備動作の潰れ・円弧軌道・着地の追随・副次動作の音符まで、全部SVGのジェネレーティブな線だけ。
+
+しかも全部公開リポジトリ。68点の素材は商用OK・クレジット不要で、Claude Codeのプラグインとしても入ります。
+
+→ github.com/harusan-renzyu/handdrawing-skill
+
+#handdrawn #svg #animation #claudecode #opensource #generativeart #penciltest #デザイン #アニメーション
