@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="media/hero.png" alt="Hand-Drawn SVG — 68 generative doodles" width="100%">
+  <img src="media/hero.png" alt="Hand-Drawn SVG — 72 generative doodles" width="100%">
 </p>
 
 <p align="center">
   <b>handdrawing-skill</b> — a Claude Code skill that generates hand-drawn style SVG doodles programmatically.<br>
-  68 assets · zero dependencies · one file · MIT license
+  72 assets · zero dependencies · one file · MIT license
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@ Updates arrive with `claude plugin update`. Manual alternative: clone the repo a
 <script>HanddrawnSVG.hydrate(); HanddrawnSVG.enableBoil();</script>
 ```
 
-- **`skills/handdrawing-skill/engine/handdrawn.js`** — the engine with all 68 doodles built in. Copy this one file into any project.
+- **`skills/handdrawing-skill/engine/handdrawn.js`** — the engine with all 72 doodles built in. Copy this one file into any project.
 - **`skills/handdrawing-skill/example.html`** — minimal usage example
 - **`skills/handdrawing-skill/catalog/index.html`** — full asset browser: tune roughness / width / color / pressure with sliders, copy SVG markup or transparent PNGs straight into your documents
 

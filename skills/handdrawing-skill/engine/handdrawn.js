@@ -80,6 +80,10 @@ const DOODLES = [
 {id:'bird-hop',cat:'illust',n:'Hopping Bird',e:'Hopping Bird',use:'Crouched launch pose — <b>anticipation + squash</b>.'},
 {id:'bird-flap',cat:'illust',n:'Flying Bird',e:'Flying Bird',use:'Wings raised mid-flight — <b>arcs + stretch + exaggeration</b>.'},
 {id:'bird-sing',cat:'illust',n:'Singing Bird',e:'Singing Bird',use:'Singing with notes — <b>exaggeration + secondary action</b>.'},
+{id:'anchor-dolphin',cat:'mark',n:'Anchor & Dolphin',e:'Anchor & Dolphin',use:'Aldus Manutius printer\'s device — <b>festina lente</b>.'},
+{id:'hedera',cat:'mark',n:'Hedera',e:'Hedera',use:'Roman ivy-leaf punctuation ❦ — <b>the oldest ornamented break</b>.'},
+{id:'pilcrow',cat:'mark',n:'Pilcrow',e:'Pilcrow',use:'Paragraph mark ¶ — <b>heir of the capitulum</b>.'},
+{id:'fleuron',cat:'mark',n:'Fleuron',e:'Fleuron',use:'Vine ornament of letterpress — <b>a breath in the text</b>.'},
 {id:'umbrella',cat:'illust',n:'Umbrella',e:'Umbrella',use:'Expresses <b>protection, insurance, coverage</b> — for risk-mitigation diagrams.'},
 /* ===== Text lettering ===== */
 {id:'t-whatif',cat:'text',n:'"What if?" lettering',e:'"What if?"',text:{t:'What if?',x:100,y:62,size:36,rot:-3},use:'Hand-lettered English usable as-is for <b>what-if analysis titles and questions</b>.'},
@@ -533,6 +537,65 @@ S['bird-sing'] = [(()=>{
   // musical notes (secondary action): two simple quavers
   const note=(x,y)=>{out.push({pts:pts_arc(x,y,3.4,0,Math.PI*2,8)});out.push({pts:pts_line(x+3.2,y,x+3.2,y-12,3)});out.push({pts:pts_qbez({x:x+3.2,y:y-12},{x:x+9,y:y-10},{x:x+9,y:y-5},4)})};
   note(142,30);note(158,44);
+  return out;
+})()].flat();
+// === aldine / incunabula series ===
+// anchor-dolphin: Aldus Manutius device (festina lente)
+S['anchor-dolphin']=[(()=>{
+  const out=[];
+  // anchor: ring, shank, stock, arms with flukes
+  out.push({pts:pts_arc(100,26,6,0,Math.PI*2,12)});
+  out.push({pts:pts_line(100,32,100,78,10)});
+  out.push({pts:pts_line(84,40,116,40,6)});
+  // arms curving up at ends
+  out.push({pts:pts_qbez({x:100,y:78},{x:84,y:76},{x:74,y:58},10)});
+  out.push({pts:pts_qbez({x:100,y:78},{x:116,y:76},{x:126,y:58},10)});
+  // flukes (arrow tips)
+  out.push({pts:pts_line(74,58,68,60,3)},{pts:pts_line(74,58,76,64,3)});
+  out.push({pts:pts_line(126,58,132,60,3)},{pts:pts_line(126,58,124,64,3)});
+  // dolphin spiraling around shank: sinuous body
+  out.push({pts:pts_qbez({x:78,y:24},{x:96,y:14},{x:112,y:22},8)});
+  out.push({pts:pts_qbez({x:112,y:22},{x:122,y:30},{x:112,y:38},7)});
+  out.push({pts:pts_qbez({x:112,y:38},{x:100,y:46},{x:108,y:56},7)});
+  out.push({pts:pts_qbez({x:108,y:56},{x:114,y:66},{x:104,y:72},6)});
+  out.push({pts:pts_arc(80,27,1.4,0,Math.PI*2,6),fill:'currentColor'});
+  // dolphin tail flick
+  out.push({pts:pts_qbez({x:78,y:24},{x:70,y:28},{x:70,y:36},5),o:.85});
+  return out;
+})()].flat();
+// hedera: ivy leaf, classical punctuation
+S['hedera']=[(()=>{
+  const out=[];
+  // ivy leaf: heart-ish with pointed tip, stem curving left-down
+  out.push({pts:pts_qbez({x:76,y:78},{x:88,y:66},{x:96,y:52},8)});
+  const leaf=[...pts_qbez({x:96,y:52},{x:88,y:34},{x:106,y:26},8),...pts_qbez({x:106,y:26},{x:126,y:30},{x:122,y:46},8).slice(1),...pts_qbez({x:122,y:46},{x:118,y:58},{x:96,y:52},7).slice(1)];
+  out.push({pts:leaf});
+  // center vein
+  out.push({pts:pts_qbez({x:98,y:50},{x:106,y:40},{x:112,y:32},5),o:.8});
+  return out;
+})()].flat();
+// pilcrow: paragraph mark with double spine
+S['pilcrow']=[(()=>{
+  const out=[];
+  out.push({pts:pts_line(92,20,92,88,12)});
+  out.push({pts:pts_line(106,20,106,88,12)});
+  // reversed-P bowl on the double spine
+  out.push({pts:pts_qbez({x:92,y:20},{x:118,y:13},{x:127,y:27},9)});
+  out.push({pts:pts_qbez({x:127,y:27},{x:132,y:46},{x:106,y:52},9)});
+  return out;
+})()].flat();
+// fleuron: vine sprig ornament
+S['fleuron']=[(()=>{
+  const out=[];
+  // curving stem
+  out.push({pts:pts_qbez({x:56,y:66},{x:100,y:52},{x:146,y:64},16)});
+  // alternating leaf pairs along stem
+  const leaf=(x,y,a)=>{const c=Math.cos(a),sn=Math.sin(a);
+    out.push({pts:pts_qbez({x,y},{x:x+10*c-4*sn,y:y+10*sn+4*c},{x:x+16*c,y:y+16*sn},5)});
+    out.push({pts:pts_qbez({x,y},{x:x+8*c+4*sn,y:y+8*sn-4*c},{x:x+16*c,y:y+16*sn},5),o:.9})};
+  leaf(76,62,-1.9);leaf(100,57,1.4);leaf(124,59,-1.9);
+  // terminal curl
+  out.push({pts:pts_qbez({x:146,y:64},{x:156,y:66},{x:158,y:58},5)});
   return out;
 })()].flat();
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37});
