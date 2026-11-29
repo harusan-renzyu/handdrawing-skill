@@ -1,8 +1,13 @@
 # Instagram carousel — vol.2 "Pencil Test" birds
 
-6 slides at 1080×1350, posting order: `slide1.png` … `slide6.png`.
-Copy-paste caption: `caption.txt`. Re-render: open `carousel.html`, screenshot each `#s1`…`#s6` at 1080×1350.
+**Mixed media carousel: video first, then stills.**
 
-- S1 cover — flapping bird hero
-- S2–S5 one pose per slide (perch / hop / flap+downstroke echo / sing) — swiping acts as a flipbook
-- S6 CTA — public repo + Claude Code plugin install
+Posting order:
+1. `birds-video.mp4` — 1080×1350, ~11s, one full pencil-test loop (perch → anticipation crouch → flapping flight → landing follow-through → singing with notes → return). Live captions name the Disney principle in action.
+2. `slide2.png` … `slide6.png` — still pose plates (perch / hop / flap / sing) + public-repo CTA.
+
+(`slide1.png` is the alternate still cover — unused when posting the video first.)
+
+Copy-paste caption: `caption.txt`.
+Re-render video: open `video-capture.html` at 1080×1350, record ~11s (playwright `recordVideo`), convert webm → mp4:
+`ffmpeg -i in.webm -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart birds-video.mp4`
