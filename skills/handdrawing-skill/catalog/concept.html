@@ -235,8 +235,7 @@ const DOODLES = [
 {id:'t-thanks',n:'ありがとう'},{id:'t-sugoi',n:'すごい!'},{id:'t-naruhodo',n:'なるほど'},{id:'t-hai',n:'はい'},
 /* コンセプトアート用の追加ストローク */
 {id:'ui-frame',n:'画面フレーム'},{id:'ui-lines',n:'行テキスト'},{id:'n-a',n:'注釈A案'},{id:'n-land',n:'注釈・風景'},{id:'n-board',n:'注釈・ボード'},{id:'n-ui',n:'注釈・UI'},
-{id:'n-halo',n:'ハローリング'},{id:'land-hills',n:'丘・地面'},{id:'n-dash',n:'画面タイトル'}
-];
+{id:'n-plan',n:'注釈・予定表'},{id:'n-halo',n:'ハローリング'},{id:'land-hills',n:'丘・地面'},{id:'n-dash',n:'画面タイトル'},{id:'cool-s',n:'謎のS'},{id:'wave',n:'波'},{id:'cube3d',n:'立体キューブ'},{id:'smiley',n:'スマイリー'},{id:'pentagram',n:'一筆書きの星'},{id:'vitruvian',n:'人体比例図'},{id:'aerial-screw',n:'空中ねじ'},{id:'icosahedron',n:'骨組み二十面体'},{id:'lune-rosette',n:'月形ロゼット'},{id:'manicule',n:'指差し手'},{id:'asterism',n:'アステリズム'},{id:'dagger',n:'ダブルダガー(剣符)'},{id:'bird-perched',n:'枝止まりの鳥'},{id:'bird-hop',n:'ジャンプする鳥'},{id:'bird-flap',n:'羽ばたく鳥'},{id:'bird-sing',n:'鳴く鳥'},{id:'anchor-dolphin',n:'錨と海豚'},{id:'hedera',n:'ヘデラ(蔦葉)'},{id:'pilcrow',n:'ピルクロウ'},{id:'fleuron',n:'フルーロン'},{id:'cal-page',n:'カレンダーページ'},{id:'cal-date-circle',n:'日付まる印'},{id:'cal-countdown',n:'カウントダウン'},{id:'cal-span',n:'期間アロー'}];
 const S = {};
 S['arrow-r'] = (()=>{
   const ax=Math.atan2(60-90,138-92);
@@ -585,6 +584,7 @@ S['ui-lines'] = [
 S['n-a'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
 S['n-land'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
 S['n-board'] = [{pts:pts_wave(40,160,92,4,2.5,32)}];
+S['n-plan'] = [{pts:pts_wave(40,160,92,4,2.5,32)}];
 S['n-ui'] = [{pts:pts_wave(46,154,92,4,2.5,30)}];
 S['n-halo'] = [{pts:pts_arc(100,60,80,0,Math.PI*2,44),closed:true,o:0.3,w:1.5}];
 /* 風景用: 下端25%に収まる丘シルエット2層+地面波線 */
@@ -613,6 +613,7 @@ const TEXTS = {
  'n-a':{t:'A案・検討中',x:100,y:60,size:30,rot:-3},
  'n-land':{t:'ムード検証',x:100,y:60,size:30,rot:2},
  'n-board':{t:'みんなのアイデア',x:100,y:60,size:30,rot:-2},
+ 'n-plan':{t:'予定表',x:100,y:60,size:34,rot:-2},
  'n-ui':{t:'UI構成ラフ',x:100,y:60,size:30,rot:-3},
  'n-dash':{t:'ダッシュボード',x:100,y:56,size:26,rot:-2}
 };
@@ -780,6 +781,98 @@ S['fleuron']=[(()=>{
   out.push({pts:pts_qbez({x:146,y:64},{x:156,y:66},{x:158,y:58},5)});
   return out;
 })()].flat();
+// === calendar series ===
+// hand ellipse helper
+function pts_ell(cx,cy,rx,ry,rot,a0,a1,n){
+  const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;
+    const x=rx*Math.cos(a),y=ry*Math.sin(a);
+    p.push({x:cx+x*Math.cos(rot)-y*Math.sin(rot),y:cy+x*Math.sin(rot)+y*Math.cos(rot)})}
+  return p}
+// cal-page: wall calendar with rings, grid, circled date
+S['cal-page']=(()=>{
+  const out=[];
+  out.push({pts:pts_rr(56,26,88,78,3)});
+  // spiral rings above top edge
+  for(const rx of [76,100,124]){
+    out.push({pts:pts_arc(rx,25.5,4.2,0,Math.PI*2,14)});
+  }
+  // header divider + month squiggle
+  out.push({pts:pts_line(56,46,144,46,10)});
+  out.push({pts:pts_wave(64,94,37,2.2,1.5,18),o:.8});
+  // grid: verticals + horizontals
+  out.push({pts:pts_line(78,46,78,104,6),o:.55});
+  out.push({pts:pts_line(100,46,100,104,6),o:.55});
+  out.push({pts:pts_line(122,46,122,104,6),o:.55});
+  out.push({pts:pts_line(56,65,144,65,8),o:.55});
+  out.push({pts:pts_line(56,84,144,84,8),o:.55});
+  // tiny event squiggles in two cells
+  out.push({pts:pts_line(62,73,72,73,3),o:.7});
+  out.push({pts:pts_line(128,93,138,93,3),o:.7});
+  out.push({pts:pts_line(83,54,93,54,3),o:.7});
+  // circled date: col3 row2 center (111,74)
+  out.push({pts:pts_ell(111,74.5,12.5,9,-0.09,0,Math.PI*2,34)});
+  return out;
+})();
+// cal-date-circle: closeup hand-circled "15"
+S['cal-date-circle']=(()=>{
+  const out=[];
+  // digit 1
+  out.push({pts:pts_line(84,55,88,51,3)});
+  out.push({pts:pts_line(88,51,88,77,8)});
+  out.push({pts:pts_line(83,77,94,77,4),o:.9});
+  // digit 5
+  out.push({pts:pts_line(113,51,99,51,5)});
+  out.push({pts:pts_line(99,51,99,60,4)});
+  out.push({pts:pts_qbez({x:99,y:60},{x:115,y:61},{x:114, y:71},10)});
+  out.push({pts:pts_qbez({x:114,y:71},{x:113,y:80},{x:100,y:78},10)});
+  // double hand loop
+  out.push({pts:pts_ell(99,64,37,25,-0.07,-0.4,Math.PI*2-0.3,44)});
+  out.push({pts:pts_ell(101,65,35,23.5,0.05,Math.PI*0.7,Math.PI*2.6,30),o:.55});
+  return out;
+})();
+// cal-countdown: crossed days ending in circled target
+S['cal-countdown']=(()=>{
+  const out=[];
+  const xs=[40,64,88,112,136];
+  for(let i=0;i<5;i++){
+    out.push({pts:pts_rr(xs[i],46,20,20,2),o:.85});
+  }
+  // X crosses on first four
+  for(let i=0;i<4;i++){
+    const x=xs[i];
+    out.push({pts:pts_line(x+3,49,x+17,63,6)});
+    out.push({pts:pts_line(x+17,49,x+3,63,6)});
+  }
+  // circle on last box
+  out.push({pts:pts_ell(146,56,14.5,12.5,-0.06,0,Math.PI*2,32)});
+  // tiny star burst above target
+  out.push({pts:pts_star(146,30,7,3,5),o:.9});
+  // ground scribble baseline
+  out.push({pts:pts_wave(36,164,76,1.6,3,30),o:.5});
+  return out;
+})();
+// cal-span: period arrow across days
+S['cal-span']=(()=>{
+  const out=[];
+  // gently sagging arrow line
+  out.push({pts:pts_qbez({x:40,y:48},{x:100,y:56},{x:158,y:47},26)});
+  // end arrowhead
+  out.push({pts:pts_line(158,47,148,43,4)});
+  out.push({pts:pts_line(158,47,149,53,4)});
+  // start dot (open circle)
+  out.push({pts:pts_arc(40,48,3.5,0,Math.PI*2,10)});
+  // end ticks dropping to day row
+  out.push({pts:pts_line(40,52,40,76,5),o:.8});
+  out.push({pts:pts_line(158,51,158,76,5),o:.8});
+  // day boxes in a neat row, aligned under span
+  const bx=[46,70,94,118,142];
+  for(const x of bx){
+    out.push({pts:pts_rr(x,76,17,15,2),o:.65});
+  }
+  // tiny squiggle inside one middle box
+  out.push({pts:pts_line(97,84,108,84,3),o:.6});
+  return out;
+})();
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37;if(TEXTS[d.id])d.text=TEXTS[d.id]});
 const DMAP={};DOODLES.forEach(d=>DMAP[d.id]=d);
 
@@ -981,6 +1074,19 @@ const PIECES = [
   {d:'star',x:645,y:295,w:85},
   {d:'elbow',x:215,y:60,w:115,rot:18},
   {d:'divider',x:275,y:388,w:250}
+ ]},{id:'p5', tag:'PLANNER / 予定表', title:'「予定表」プランナー注釈',
+ desc:'紙の予定表に手書きで介入する世界観の検証。月間カレンダーに付箋・まる印・カウントダウン・期間アローが重なり、「使い込まれた手帳」の情報密度と視線誘導を確かめる構図。',
+ items:[
+  {d:'n-plan',x:40,y:24,w:180},
+  {d:'cal-page',x:240,y:100,w:300},
+  {d:'sticky',x:188,y:118,w:128,rot:-6},
+  {d:'cal-date-circle',x:580,y:90,w:170},
+  {d:'arrow-r',x:492,y:104,w:92,rot:-28},
+  {d:'star',x:726,y:52,w:62},
+  {d:'cal-countdown',x:120,y:332,w:240},
+  {d:'cal-span',x:470,y:332,w:250},
+  {d:'pencil',x:385,y:425,w:120,rot:-8},
+  {d:'elbow',x:205,y:55,w:100,rot:16}
  ]}
 ];
 
@@ -1018,7 +1124,7 @@ function buildLP(){
   ];
   const fg=document.getElementById('fgrid');
   if(fg)fg.innerHTML=feats.map((f,i)=>`<div class="fcard"><div class="ic">${soloSVG(f.ic,'f'+(i+1))}</div><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
-  const CONCEPT_ONLY=new Set(['ui-frame','ui-lines','n-a','n-land','n-board','n-ui','n-halo','land-hills','n-dash']);
+  const CONCEPT_ONLY=new Set(['ui-frame','ui-lines','n-a','n-land','n-board','n-ui','n-halo','land-hills','n-dash','n-plan']);
   const ar=document.getElementById('assetrow');
   if(ar)ar.innerHTML=DOODLES.filter(d=>!CONCEPT_ONLY.has(d.id)).map(d=>`<div class="asset">${soloSVG(d.id,'a-'+d.id)}<span class="an">${d.n}</span></div>`).join('');
 }

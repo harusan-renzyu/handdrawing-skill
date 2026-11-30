@@ -559,6 +559,98 @@ S['fleuron']=[(()=>{
   out.push({pts:pts_qbez({x:146,y:64},{x:156,y:66},{x:158,y:58},5)});
   return out;
 })()].flat();
+// === calendar series ===
+// hand ellipse helper
+function pts_ell(cx,cy,rx,ry,rot,a0,a1,n){
+  const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;
+    const x=rx*Math.cos(a),y=ry*Math.sin(a);
+    p.push({x:cx+x*Math.cos(rot)-y*Math.sin(rot),y:cy+x*Math.sin(rot)+y*Math.cos(rot)})}
+  return p}
+// cal-page: wall calendar with rings, grid, circled date
+S['cal-page']=(()=>{
+  const out=[];
+  out.push({pts:pts_rr(56,26,88,78,3)});
+  // spiral rings above top edge
+  for(const rx of [76,100,124]){
+    out.push({pts:pts_arc(rx,25.5,4.2,0,Math.PI*2,14)});
+  }
+  // header divider + month squiggle
+  out.push({pts:pts_line(56,46,144,46,10)});
+  out.push({pts:pts_wave(64,94,37,2.2,1.5,18),o:.8});
+  // grid: verticals + horizontals
+  out.push({pts:pts_line(78,46,78,104,6),o:.55});
+  out.push({pts:pts_line(100,46,100,104,6),o:.55});
+  out.push({pts:pts_line(122,46,122,104,6),o:.55});
+  out.push({pts:pts_line(56,65,144,65,8),o:.55});
+  out.push({pts:pts_line(56,84,144,84,8),o:.55});
+  // tiny event squiggles in two cells
+  out.push({pts:pts_line(62,73,72,73,3),o:.7});
+  out.push({pts:pts_line(128,93,138,93,3),o:.7});
+  out.push({pts:pts_line(83,54,93,54,3),o:.7});
+  // circled date: col3 row2 center (111,74)
+  out.push({pts:pts_ell(111,74.5,12.5,9,-0.09,0,Math.PI*2,34)});
+  return out;
+})();
+// cal-date-circle: closeup hand-circled "15"
+S['cal-date-circle']=(()=>{
+  const out=[];
+  // digit 1
+  out.push({pts:pts_line(84,55,88,51,3)});
+  out.push({pts:pts_line(88,51,88,77,8)});
+  out.push({pts:pts_line(83,77,94,77,4),o:.9});
+  // digit 5
+  out.push({pts:pts_line(113,51,99,51,5)});
+  out.push({pts:pts_line(99,51,99,60,4)});
+  out.push({pts:pts_qbez({x:99,y:60},{x:115,y:61},{x:114, y:71},10)});
+  out.push({pts:pts_qbez({x:114,y:71},{x:113,y:80},{x:100,y:78},10)});
+  // double hand loop
+  out.push({pts:pts_ell(99,64,37,25,-0.07,-0.4,Math.PI*2-0.3,44)});
+  out.push({pts:pts_ell(101,65,35,23.5,0.05,Math.PI*0.7,Math.PI*2.6,30),o:.55});
+  return out;
+})();
+// cal-countdown: crossed days ending in circled target
+S['cal-countdown']=(()=>{
+  const out=[];
+  const xs=[40,64,88,112,136];
+  for(let i=0;i<5;i++){
+    out.push({pts:pts_rr(xs[i],46,20,20,2),o:.85});
+  }
+  // X crosses on first four
+  for(let i=0;i<4;i++){
+    const x=xs[i];
+    out.push({pts:pts_line(x+3,49,x+17,63,6)});
+    out.push({pts:pts_line(x+17,49,x+3,63,6)});
+  }
+  // circle on last box
+  out.push({pts:pts_ell(146,56,14.5,12.5,-0.06,0,Math.PI*2,32)});
+  // tiny star burst above target
+  out.push({pts:pts_star(146,30,7,3,5),o:.9});
+  // ground scribble baseline
+  out.push({pts:pts_wave(36,164,76,1.6,3,30),o:.5});
+  return out;
+})();
+// cal-span: period arrow across days
+S['cal-span']=(()=>{
+  const out=[];
+  // gently sagging arrow line
+  out.push({pts:pts_qbez({x:40,y:48},{x:100,y:56},{x:158,y:47},26)});
+  // end arrowhead
+  out.push({pts:pts_line(158,47,148,43,4)});
+  out.push({pts:pts_line(158,47,149,53,4)});
+  // start dot (open circle)
+  out.push({pts:pts_arc(40,48,3.5,0,Math.PI*2,10)});
+  // end ticks dropping to day row
+  out.push({pts:pts_line(40,52,40,76,5),o:.8});
+  out.push({pts:pts_line(158,51,158,76,5),o:.8});
+  // day boxes in a neat row, aligned under span
+  const bx=[46,70,94,118,142];
+  for(const x of bx){
+    out.push({pts:pts_rr(x,76,17,15,2),o:.65});
+  }
+  // tiny squiggle inside one middle box
+  out.push({pts:pts_line(97,84,108,84,3),o:.6});
+  return out;
+})();
 DOODLES.forEach((d,i)=>{d.strokes=S[d.id]||[];d.seed=1000+i*37;if(TEXTS[d.id])d.text=TEXTS[d.id]});
 const DMAP={};DOODLES.forEach(d=>DMAP[d.id]=d);
 
